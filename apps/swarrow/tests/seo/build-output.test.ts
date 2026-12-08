@@ -141,7 +141,7 @@ describe("Swarrow and Vecta brand roles", () => {
 });
 
 describe("Swarrow series homepage", () => {
-  test("puts both product links in the first section without a separate video hero", () => {
+  test("puts all four product links in the first section without a separate video hero", () => {
     const main =
       html.match(/<main id="top"[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
     const firstSection =
@@ -412,17 +412,13 @@ describe("final search contract", () => {
   test("keeps visible metadata and social metadata consistent", () => {
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = metaContent("name", "description");
-    expect(title).toBe(
-      "Swarrow｜自治体ホームページ AIチャットボット・自治体AIコールセンター",
-    );
+    expect(title).toBe("Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話");
     expect(description).toContain("SwarrowChat");
+    expect(description).toContain("SwarrowSite");
+    expect(description).toContain("SwarrowPost");
     expect(description).toContain("SwarrowCall");
-    expect(description).toContain("公式情報");
-    expect(description).toContain("公開前");
-    expect(description).toContain("参照元");
-    expect(description).toContain("回答ルール");
-    expect(description).toContain("回答精度");
-    expect(description).toContain("継続改善");
+    expect(description).toContain("CMS");
+    expect(description).toContain("LINE");
     expect(metaContent("property", "og:site_name")).toBe("Swarrow");
     expect(metaContent("property", "og:locale")).toBe("ja_JP");
     expect(metaContent("property", "og:title")).toBe(title);
@@ -444,10 +440,12 @@ describe("final search contract", () => {
     expect(existsSync(`static${siteOgImage.path}`)).toBe(true);
   });
 
-  test("renders one H1 and both services in visible body content", () => {
+  test("renders one H1 and all four services in visible body content", () => {
     const body = html.split("<body")[1] ?? "";
     expect(countMatches(body, /<h1\b/g)).toBe(1);
     expect(body).toContain("SwarrowChat");
+    expect(body).toContain("SwarrowSite");
+    expect(body).toContain("SwarrowPost");
     expect(body).toContain("SwarrowCall");
     expect(body).not.toMatch(/みどり野市|うみかぜ町|あさひ野市|こもれび市/);
     expect(body).not.toMatch(
@@ -465,7 +463,7 @@ describe("final search contract", () => {
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     const services = graph.filter((item) => item["@type"] === "Service");
     expect(graph.some((item) => item["@type"] === "WebSite")).toBe(true);
-    expect(services).toHaveLength(2);
+    expect(services).toHaveLength(4);
     for (const service of services) {
       expect(body).toContain(String(service.name));
       expect(body).toContain(String(service.serviceType));
