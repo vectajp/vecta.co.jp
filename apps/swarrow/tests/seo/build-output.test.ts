@@ -16,6 +16,7 @@ let chatHtml = "";
 let callHtml = "";
 let lineHtml = "";
 let cmsHtml = "";
+let securityHtml = "";
 let privacyHtml = "";
 let robots = "";
 let sitemap = "";
@@ -53,6 +54,7 @@ beforeAll(async () => {
     callHtml,
     lineHtml,
     cmsHtml,
+    securityHtml,
     privacyHtml,
     robots,
     sitemap,
@@ -64,6 +66,7 @@ beforeAll(async () => {
     Bun.file("build/call.html").text(),
     Bun.file("build/line.html").text(),
     Bun.file("build/cms.html").text(),
+    Bun.file("build/security/index.html").text(),
     Bun.file("build/privacy/index.html").text(),
     Bun.file("build/robots.txt").text(),
     Bun.file("build/sitemap.xml").text(),
@@ -370,7 +373,7 @@ describe("crawlability baseline", () => {
     expect(robots).toContain("Sitemap: https://swarrow.com/sitemap.xml");
   });
 
-  test("lists the root, chat, and call canonical URLs in the sitemap", () => {
+  test("lists the published canonical URLs in the sitemap", () => {
     const locations = Array.from(
       sitemap.matchAll(/<loc>([^<]+)<\/loc>/g),
       (match) => match[1],
@@ -381,7 +384,22 @@ describe("crawlability baseline", () => {
       "https://swarrow.com/call",
       "https://swarrow.com/line",
       "https://swarrow.com/cms",
+      "https://swarrow.com/security/",
     ]);
+  });
+
+  test("makes the security page discoverable and indexable", () => {
+    const footer = html.match(/<footer[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
+    expect(footer).toContain('href="/security/"');
+    expect(countMatches(securityHtml, /<h1\b/g)).toBe(1);
+    expect(hasNoHeadingLevelSkips(headingLevels(securityHtml))).toBe(true);
+    expect(securityHtml).toContain(
+      '<link rel="canonical" href="https://swarrow.com/security/"',
+    );
+    expect(securityHtml).not.toMatch(/name="robots" content="[^"]*noindex/);
+    expect(metaContentOf(securityHtml, "property", "og:url")).toBe(
+      "https://swarrow.com/security/",
+    );
   });
 });
 
