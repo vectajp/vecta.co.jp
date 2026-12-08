@@ -5,6 +5,7 @@
   import { site, siteName } from "./content";
   import FeatureIllustration from "./FeatureIllustration.svelte";
   import InquiryForm from "./InquiryForm.svelte";
+  import LayeredSecurity from "./LayeredSecurity.svelte";
   import { type LandingId, landingPages } from "./landingPages";
 
   let { product }: { product: LandingId } = $props();
@@ -63,18 +64,10 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1 id="page-title">{content.title}</h1>
-        {#if product === "cms"}
-          <p class="product-name">
-            <img
-              src="/cms/mark.webp"
-              alt=""
-              width="192"
-              height="192"
-            >SwarrowSite
-          </p>
-        {:else}
-          <p class="product-name">SwarrowPost</p>
-        {/if}
+        <p class="product-name">
+          <img src="/swarrow/icon.png" alt="" width="120" height="120">
+          {inquiryProducts[product]}
+        </p>
         <p class="lead">{content.lead}</p>
       </div>
       <figure class="hero-media">
@@ -159,6 +152,7 @@
   {#if product === "cms"}
     <CmsFaq />
   {/if}
+  <LayeredSecurity />
   <InquiryForm {product} />
 </main>
 
@@ -259,8 +253,9 @@
     white-space: nowrap;
   }
   .product-name img {
-    width: 76px;
-    height: 76px;
+    width: clamp(44px, 5vw, 76px);
+    height: auto;
+    flex-shrink: 0;
   }
   .cms .lead {
     font-size: clamp(18px, 1.5vw, 22px);

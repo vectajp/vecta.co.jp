@@ -9,6 +9,7 @@
   } from "@lucide/svelte";
   import IsmsCertification from "@vecta/site-content/IsmsCertification.svelte";
   import { site, siteName, siteOgImage } from "$lib/swarrow/content";
+  import LayeredSecurity from "$lib/swarrow/LayeredSecurity.svelte";
 
   const title = `セキュリティ | ${siteName}`;
   const description =
@@ -151,6 +152,8 @@
       </div>
     </div>
   </header>
+
+  <LayeredSecurity />
 
   <section id="safeguards" class="section" aria-labelledby="safeguards-title">
     <div class="container">

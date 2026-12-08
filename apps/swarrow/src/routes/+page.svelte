@@ -11,6 +11,7 @@
     siteName,
     siteOgImage,
   } from "$lib/swarrow/content";
+  import LayeredSecurity from "$lib/swarrow/LayeredSecurity.svelte";
   import { vectaHref } from "$lib/swarrow/links";
 
   const productImages = {
@@ -115,6 +116,8 @@
       {/each}
     </div>
   </section>
+
+  <LayeredSecurity />
 
   <section id="news" class="news" aria-labelledby="news-title">
     <div class="container">
