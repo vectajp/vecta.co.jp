@@ -188,13 +188,13 @@
       <h2 id="boundaries-title">認証から監視・復旧までを支えるクラウド構成</h2>
       <figure class="architecture-diagram">
         <a
-          href="/security/security-controls-20261208.webp"
+          href="/security/security-controls-20261208-v2.webp"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="クラウド構成図を拡大して見る"
         >
           <img
-            src="/security/security-controls-20261208.webp"
+            src="/security/security-controls-20261208-v2.webp"
             alt="Swarrowのセキュリティ構成。設定に応じた多要素認証・IP制限、Google Secret ManagerとIAM、APIでの組織・サイト・役割の権限確認、公開情報と申込情報の分離、Cloud Monitoringによる死活・エラーログ・証明書期限の監視とメール通知、業務DBの日次7世代バックアップと復旧ログ7日。Google Cloud・AWS・Azureを機能に応じて利用。"
             width="1536"
             height="1024"

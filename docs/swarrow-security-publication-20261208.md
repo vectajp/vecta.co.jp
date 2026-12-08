@@ -18,7 +18,7 @@
 
 ## セキュリティを中心にした構成図
 
-図版は `apps/swarrow/static/security/security-controls-20261208.webp`。生成の元資料・旧版の図と検証記録は、今回の公開資産と分けて保管する。
+図版は `apps/swarrow/static/security/security-controls-20261208-v2.webp`。生成の元資料・旧版の図と検証記録は、今回の公開資産と分けて保管する。
 
 - Google Secret Manager: 本番の管理API・CMSの実行設定で参照とサービスアカウントを確認。すべての秘密情報の集約や最小権限を一律に保証する表現はしない。
 - Cloud Monitoring: 外部HTTPSチェック、CMSの応答内容・証明書期限、エラーログの通知条件、メール通知先の有効化を本番設定で確認。今回の確認は通知の新規送信や到達試験を含まない。
