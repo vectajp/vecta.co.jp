@@ -125,7 +125,14 @@
         <p class="date">掲載情報の確認日：2026年12月8日</p>
       </div>
       <div class="certification-summary">
-        <img class="security-illustration" src="/security/security-lock-20261208.webp" alt="" width="1448" height="1086" decoding="async">
+        <img
+          class="security-illustration"
+          src="/security/security-lock-20261208.webp"
+          alt=""
+          width="1448"
+          height="1086"
+          decoding="async"
+        >
         <p>運営会社Vectaの第三者認証</p>
         <strong>ISO/IEC 27001:2022</strong>
         <a href="#isms">ISMS登録番号 JQA-IM2262</a>
@@ -170,32 +177,45 @@
     <div class="container">
       <h2 id="boundaries-title">公開する情報と操作の範囲を制御</h2>
       <figure class="architecture-diagram">
-        <a href="/security/cloud-architecture-20261208.webp" target="_blank" rel="noopener noreferrer" aria-label="クラウド構成図を拡大して見る">
-          <img src="/security/cloud-architecture-20261208.webp" alt="Google CloudでCMS・公開サイト、記事・画像の保存、業務データベース、認証・権限を管理。承認された公開対象の記事を配信し、会員・申込・問い合わせ情報は別の権限で管理。Chat連携ではAzureの検索用データ生成・資料保存と検索基盤を利用。" width="1586" height="992" loading="lazy" decoding="async">
+        <a
+          href="/security/cloud-architecture-20261208.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="クラウド構成図を拡大して見る"
+        >
+          <img
+            src="/security/cloud-architecture-20261208.webp"
+            alt="Google CloudでCMS・公開サイト、記事・画像の保存、業務データベース、認証・権限を管理。承認された公開対象の記事を配信し、会員・申込・問い合わせ情報は別の権限で管理。Chat連携ではAzureの検索用データ生成・資料保存と検索基盤を利用。"
+            width="1586"
+            height="992"
+            loading="lazy"
+            decoding="async"
+          >
         </a>
-        <figcaption>CMSはGoogle Cloudを利用し、Chat連携ではAzureと検索基盤を組み合わせています。図を選ぶと拡大できます。</figcaption>
+        <figcaption>
+          CMSはGoogle
+          Cloudを利用し、Chat連携ではAzureと検索基盤を組み合わせています。図を選ぶと拡大できます。
+        </figcaption>
       </figure>
       <div class="boundary-layout">
-        <div>
-          <article class="boundary-copy">
-            <h3>操作権限はサーバーでも確認</h3>
-            <p>
-              メニューの表示だけでなく、APIでも組織・サイト・ユーザーの権限を確認します。記事のIDやリクエストの送信先を変更した場合も、同じ権限確認を行う設計です。
-            </p>
-          </article>
-          <article class="boundary-copy">
-            <h3>申込情報を公開記事から分離</h3>
-            <p>
-              会員・申込・問い合わせの情報は、公開記事と別の管理対象として扱います。公開ページには、公開対象として選ばれた記事の版を使用します。
-            </p>
-          </article>
-          <article class="boundary-copy">
-            <h3>公開内容と履歴を結び付けて管理</h3>
-            <p>
-              記事の版と操作履歴を残し、いつ、誰が、どの内容を更新したか確認できるようにしています。管理者は監査ログを出力できます。
-            </p>
-          </article>
-        </div>
+        <article class="boundary-copy">
+          <h3>操作権限はサーバーでも確認</h3>
+          <p>
+            メニューの表示だけでなく、APIでも組織・サイト・ユーザーの権限を確認します。記事のIDやリクエストの送信先を変更した場合も、同じ権限確認を行う設計です。
+          </p>
+        </article>
+        <article class="boundary-copy">
+          <h3>申込情報を公開記事から分離</h3>
+          <p>
+            会員・申込・問い合わせの情報は、公開記事と別の管理対象として扱います。公開ページには、公開対象として選ばれた記事の版を使用します。
+          </p>
+        </article>
+        <article class="boundary-copy">
+          <h3>公開内容と履歴を結び付けて管理</h3>
+          <p>
+            記事の版と操作履歴を残し、いつ、誰が、どの内容を更新したか確認できるようにしています。管理者は監査ログを出力できます。
+          </p>
+        </article>
       </div>
     </div>
   </section>
@@ -413,9 +433,6 @@
     gap: 32px;
     margin-top: 28px;
     align-items: start;
-  }
-  .boundary-copy + .boundary-copy {
-    margin-top: 28px;
   }
   .boundary-copy p {
     margin-top: 8px;
@@ -676,9 +693,6 @@
       gap: 24px;
       margin-top: 18px;
     }
-    .boundary-copy + .boundary-copy {
-      margin-top: 16px;
-    }
     .security-illustration {
       height: 90px;
     }
@@ -697,9 +711,6 @@
       padding: 16px;
       margin-top: 20px;
       break-inside: avoid;
-    }
-    .references span {
-      font-size: 9px;
     }
     .security-page :global(.certification) {
       font-size: 11px;
