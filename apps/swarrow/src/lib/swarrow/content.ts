@@ -2,10 +2,10 @@ import { articleUrl, productNews } from "@vecta/site-content/news";
 export const site = "https://swarrow.com";
 export const siteName = "Swarrow";
 
-export type ProductId = "chat" | "call";
+export type ProductId = "chat" | "cms" | "line" | "call";
 
 export type OgImage = {
-  path: `/swarrow-call/${string}`;
+  path: `/${string}`;
   width: number;
   height: number;
 };
@@ -43,6 +43,34 @@ export const products: readonly Product[] = [
     backgroundIcon: "/swarrow/icon.png",
     icon: "/swarrow/icon.png",
     ogImage: { path: "/swarrow-call/chat-ui.webp", width: 1672, height: 941 },
+  },
+  {
+    id: "cms",
+    name: "SwarrowSite",
+    category: "自治体ホームページCMS",
+    benefit:
+      "部品の配置やサイズを調整し、ホームページを柔軟に構成できます。原稿の承認・公開とAI窓口への反映も管理します。",
+    metaDescription:
+      "自治体ホームページCMS「SwarrowSite」。部品の配置やサイズを調整し、ホームページを柔軟に構成。部署や職員ごとの権限、原稿の承認・公開、画像・PDFの管理、AI窓口への情報反映を支援します。",
+    useCases: ["ホームページ編集", "原稿管理", "承認・公開", "AI窓口との連携"],
+    href: "/cms",
+    backgroundIcon: "/swarrow/icon.png",
+    icon: "/swarrow/icon.png",
+    ogImage: { path: "/cms/management.jpg", width: 1440, height: 900 },
+  },
+  {
+    id: "line",
+    name: "SwarrowPost",
+    category: "自治体LINE運用システム",
+    benefit:
+      "お知らせの作成・承認・配信とリッチメニューの編集をひとつの管理画面で行えます。",
+    metaDescription:
+      "自治体LINE運用システム「SwarrowPost」。お知らせの作成・承認・配信とリッチメニュー編集をひとつの管理画面で行えます。下書きや試験配信で内容を確認し、職員の権限に応じて住民向けの情報発信を管理します。",
+    useCases: ["お知らせ配信", "承認管理", "試験配信", "リッチメニュー編集"],
+    href: "/line",
+    backgroundIcon: "/swarrow/icon.png",
+    icon: "/swarrow/icon.png",
+    ogImage: { path: "/line/delivery.jpg", width: 1248, height: 720 },
   },
   {
     id: "call",
@@ -131,10 +159,9 @@ export const callFeatureCopy: ProductFeatureCopy = {
   ],
 } as const;
 
-export const pageTitle =
-  "Swarrow｜自治体ホームページ AIチャットボット・自治体AIコールセンター";
+export const pageTitle = "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話";
 export const pageDescription =
-  "自治体ホームページ AIチャットボット「SwarrowChat」と自治体AIコールセンター「SwarrowCall」。自治体の公式情報と業務に合わせて知識・回答ルール・参照元を調整し、公開前検証と公開後の継続改善でホームページと電話の回答精度を磨き続けます。";
+  "自治体向けAIチャットボット「SwarrowChat」、ホームページCMS「SwarrowSite」、LINE運用システム「SwarrowPost」、AIコールセンター「SwarrowCall」。ホームページ・LINE・電話を通じた情報発信と住民対応を支援します。";
 
 export type CustomerSuccessStep = {
   phase: string;
@@ -333,7 +360,7 @@ const buildServiceEntity = (product: Product) =>
     areaServed: "日本",
   }) as const;
 
-// 構造化データ: 提供事業者、Web サイト、公開中の2製品。トップページ専用。
+// 構造化データ: 提供事業者、Web サイト、公開中の4製品。トップページ専用。
 export const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [

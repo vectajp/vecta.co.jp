@@ -26,6 +26,20 @@
       width: 1586,
       height: 992,
     },
+    cms: {
+      src: "/devices/site-desktop-v4.webp",
+      alt: "SwarrowSiteのホームページ編集イメージ",
+      caption: "ホームページ編集イメージ",
+      width: 1536,
+      height: 1024,
+    },
+    line: {
+      src: "/devices/post-desktop-phone-v4.webp",
+      alt: "SwarrowPostの配信管理とLINE受信のイメージ",
+      caption: "配信管理とLINE受信のイメージ",
+      width: 1536,
+      height: 1024,
+    },
   };
 
   const contactHref = `${vectaHref("https://www.vecta.co.jp/")}#contact`;
@@ -78,7 +92,11 @@
               <p>{product.category}</p>
             </div>
           </div>
-          <div class="product-media" class:chat-preview={product.id === "chat"}>
+          <div
+            class="product-media"
+            class:chat-preview={product.id === "chat"}
+            class:device-preview={product.id === "cms" || product.id === "line"}
+          >
             <img
               src={image.src}
               alt={image.alt}
@@ -86,6 +104,9 @@
               height={image.height}
               decoding="async"
             >
+            {#if "caption" in image}
+              <span class="preview-caption">{image.caption}</span>
+            {/if}
           </div>
           <span class="text-link"
             >詳しく見る <ArrowRight size={20} aria-hidden="true" /></span
@@ -221,6 +242,22 @@
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 6px 22px var(--sc-shadow);
+  }
+  .device-preview {
+    box-sizing: border-box;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 4px;
+    padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+  .device-preview img {
+    min-height: 0;
+    object-fit: contain;
+  }
+  .preview-caption {
+    color: var(--sc-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
   }
   main .text-link {
     display: inline-flex;
