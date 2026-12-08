@@ -108,6 +108,8 @@
         </address>
       </div>
       <p class="vecta-footer-privacy">
+        <a href="/security/">セキュリティ</a>
+        <span aria-hidden="true"> · </span>
         <a href="/privacy/">プライバシーについて</a>
       </p>
       <p class="vecta-footer-copy">
@@ -290,9 +292,9 @@
   }
 
   /* ===== Reveal(JS+モーション時のみ) =====
-                                                 [data-reveal] 要素自体は子ページ(+page.svelte 等)のテンプレートにのみ
-                                                 存在するため、Svelte のスタイルスコープが自コンポーネントの実在要素
-                                                 にしか適用されない制約を回避する目的でセレクタ全体を :global() 化する。 */
+                                                   [data-reveal] 要素自体は子ページ(+page.svelte 等)のテンプレートにのみ
+                                                   存在するため、Svelte のスタイルスコープが自コンポーネントの実在要素
+                                                   にしか適用されない制約を回避する目的でセレクタ全体を :global() 化する。 */
   :global(.motion [data-reveal]) {
     opacity: 0;
     transform: translateY(20px);
