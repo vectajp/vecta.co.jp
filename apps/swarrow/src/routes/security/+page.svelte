@@ -4,7 +4,6 @@
     FileCheck,
     History,
     KeyRound,
-    Lock,
     ShieldCheck,
     Users,
   } from "@lucide/svelte";
@@ -125,10 +124,7 @@
   <header class="intro">
     <div class="container intro-grid">
       <div>
-        <h1 class="page-heading">
-          <Lock size={30} strokeWidth={1.7} aria-hidden="true" />
-          <span>Swarrowのセキュリティ</span>
-        </h1>
+        <h1>Swarrowのセキュリティ</h1>
         <p class="lead">
           チャットボット、AI電話、ホームページ、LINE運用。Swarrowの各機能を支える認証・権限、秘密情報の管理、監視・通知、バックアップをご案内します。
         </p>
@@ -185,7 +181,7 @@
     aria-labelledby="boundaries-title"
   >
     <div class="container">
-      <h2 id="boundaries-title">認証から監視・復旧までを支えるクラウド構成</h2>
+      <h2 id="boundaries-title">多層防御を支えるクラウド構成</h2>
       <figure class="architecture-diagram">
         <a
           href="/security/security-controls-20261208-v2.webp"
@@ -203,8 +199,8 @@
           >
         </a>
         <figcaption>
-          Google
-          Cloud・AWS・Azureを機能に応じて利用し、認証、秘密情報の管理、監視、復旧を組み合わせています。CMSの多要素認証の必須化やIP制限は設定に応じて適用します。図を選ぶと拡大できます。
+          認証、APIでの権限確認、秘密情報の管理、公開情報の分離、監視・通知を組み合わせた多層防御です。Google
+          Cloud・AWS・Azureは機能に応じて利用しています。CMSの多要素認証の必須化やIP制限は設定に応じて適用します。図を選ぶと拡大できます。
         </figcaption>
       </figure>
       <div class="boundary-layout">
@@ -344,15 +340,6 @@
     font-size: clamp(30px, 3.5vw, 44px);
     line-height: 1.45;
   }
-  .page-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .page-heading :global(svg) {
-    flex-shrink: 0;
-  }
-
   h2 {
     font-size: clamp(25px, 2.5vw, 34px);
     line-height: 1.5;
@@ -603,13 +590,6 @@
   @media (max-width: 600px) {
     h1 {
       font-size: 26px;
-    }
-    .page-heading {
-      gap: 10px;
-    }
-    .page-heading :global(svg) {
-      width: 26px;
-      height: 26px;
     }
     .intro {
       padding-top: 32px;
