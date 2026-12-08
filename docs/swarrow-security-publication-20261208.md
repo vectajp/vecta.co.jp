@@ -18,6 +18,10 @@
 
 ## セキュリティを中心にした構成図
 
+多層防御の概念図は `apps/swarrow/static/security/layered-defense-20261208.webp`。認証・API権限・公開範囲・秘密情報の保護を重ねる考え方と、監視・通知、バックアップ・復旧が全体を支える関係を表す。正確なネットワーク構成図や、すべてのサービスが同じ対策を強制する説明としては扱わない。
+
+共通コンポーネント `LayeredSecurity.svelte` をトップ、SwarrowSite・SwarrowPostのLP、セキュリティページに掲載する。既存のクラウド構成図は、利用基盤と具体的な対策を示す詳細図として保持する。
+
 「多層防御」は、認証、APIでの権限確認、秘密情報の管理、公開情報の分離、監視・通知を組み合わせる設計の説明として用いる。[NISTの用語定義](https://csrc.nist.gov/glossary/term/defense_in_depth)と照合した。複数クラウドの利用自体を根拠にせず、個別の対策と適用条件を示す。多要素認証・IP制限の全利用者への強制や、WAF・第三者診断等の実施済み保証は加えない。
 
 図版は `apps/swarrow/static/security/security-controls-20261208-v2.webp`。生成の元資料・旧版の図と検証記録は、今回の公開資産と分けて保管する。
