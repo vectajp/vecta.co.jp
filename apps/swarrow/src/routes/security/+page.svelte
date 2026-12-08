@@ -13,7 +13,7 @@
 
   const title = `セキュリティ | ${siteName}`;
   const description =
-    "Swarrowのセキュリティ対策。ISMS認証、多要素認証、接続元IP制限、操作権限、Secret Manager、監査ログ、死活監視・通知、バックアップ、クラウド基盤の構成をご案内します。";
+    "Swarrowのセキュリティ対策。ISMS認証、多要素認証、IP制限、SQLインジェクション・XSS・プロンプトインジェクションへの対策、権限管理、監視、バックアップをご案内します。";
   const canonical = `${site}/security/`;
   const safeguards = [
     {
@@ -71,6 +71,24 @@
       capability: "役割・所属・対象サイトに応じた制御",
       status: "機能あり",
       note: "画面とAPIの両方で操作権限を確認します。",
+    },
+    {
+      title: "SQLインジェクションへの対策",
+      capability: "CMSのDB処理でSQL文と入力値を分離",
+      status: "実装確認",
+      note: "検索条件などの入力値はSQL文へ直接連結せず、パラメータとして渡します。SQLAlchemyのクエリ生成と値のバインドを利用します。",
+    },
+    {
+      title: "XSS・不正スクリプトへの対策",
+      capability: "HTMLのエスケープとCSPによる実行制限",
+      status: "実装確認",
+      note: "CMSのMarkdown内にある生のHTMLは実行せず、文字列のエスケープやURLの検証を行います。公開ページではCSPにより実行できるスクリプトを制限します。",
+    },
+    {
+      title: "プロンプトインジェクションへの対策",
+      capability: "指示と参照資料を分離し、AI提案を検証",
+      status: "実装確認",
+      note: "回答生成では質問・検索資料・画像を参照情報として扱う指示を分離します。CMS・LINEのAI提案は出力形式・参照先・操作権限を検証し、保存・公開・配信は別の操作とします。不正な指示によるリスクを低減する対策です。",
     },
     {
       title: "操作ログの記録・提示",
