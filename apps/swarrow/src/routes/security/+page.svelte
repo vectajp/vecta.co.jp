@@ -85,6 +85,12 @@
       note: "CMSのMarkdown内にある生のHTMLは実行せず、文字列のエスケープやURLの検証を行います。公開ページではCSPにより実行できるスクリプトを制限します。",
     },
     {
+      title: "外部URLから内部への接続を制限",
+      capability: "接続先IPの検査とDNSの検査結果を使った接続",
+      status: "実装確認",
+      note: "対象の本文・画像取得、robots.txt確認では、内部IPやクラウドのメタデータ宛ての接続を拒否します。リダイレクト先も検査し、DNSの検査後に別の接続先へすり替わるリスクを抑えます。",
+    },
+    {
       title: "プロンプトインジェクションへの対策",
       capability: "指示と参照資料を分離し、AI提案を検証",
       status: "実装確認",
@@ -106,7 +112,7 @@
       title: "脆弱性の点検と是正",
       capability: "依存ライブラリと応答設定を点検する仕組み",
       status: "運用確認が必要",
-      note: "自動点検の実行結果・是正状況を確認します。第三者による診断は対象と頻度を別途定めます。",
+      note: "ソースの依存と記録した実行環境の依存を分けて点検します。修正版への更新後は関連テストを実行します。実際の配備版との照合、OS全体の点検、第三者診断は別途確認します。",
     },
     {
       title: "監視・障害通知",
@@ -147,7 +153,7 @@
         <p class="lead">
           チャットボット、AI電話、ホームページ、LINE運用。Swarrowの各機能を支える認証・権限、秘密情報の管理、監視・通知、バックアップをご案内します。
         </p>
-        <p class="date">掲載情報の確認日：2026年12月8日</p>
+        <p class="date">掲載情報の確認日：2026年12月9日</p>
       </div>
       <div class="certification-summary">
         <div class="certification-details">
@@ -325,8 +331,35 @@
     aria-labelledby="references-title"
   >
     <div class="container">
-      <h2 id="references-title">参考ガイドライン</h2>
+      <h2 id="references-title">参考ガイドラインと漏えい事例からの確認事項</h2>
       {@render referenceList()}
+      <p class="scope-note">
+        国内の公表事例から、認証の例外、侵入後の権限、クラウドの公開設定、バックアップの保護も確認対象としています。MFAが利用できることと全管理者に適用済みであること、バックアップの成功と本番の復旧試験の完了は、それぞれ区別します。
+      </p>
+      <ul class="references">
+        <li>
+          <a href="https://www.askullogist.co.jp/pdf/20251212.pdf"
+            >アスクル 調査報告（2025年12月12日）</a
+          >：MFAの例外アカウント、侵入後の監視、バックアップの暗号化・削除。
+        </li>
+        <li>
+          <a
+            href="https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html"
+            >アサヒグループ 調査・再発防止策（2026年2月18日）</a
+          >：ネットワーク機器経由の侵入と管理者権限の奪取。
+        </li>
+        <li>
+          <a
+            href="https://www.timesmobi.co.jp/news/2026/10/bca8b21d0fc52c552c3ac8e04a631177ef4cd31c.html"
+            >タイムズカー 調査報告（2026年10月23日）</a
+          >：Webシステムの脆弱性悪用。具体的な攻撃手法は非公表です。
+        </li>
+        <li>
+          <a href="https://global.toyota/jp/newsroom/corporate/39241571.html"
+            >トヨタ クラウド設定の報告（2023年5月31日）</a
+          >：過去の設定不備の事例として、公開範囲と継続的な設定点検を確認。
+        </li>
+      </ul>
     </div>
   </section>
 </main>
