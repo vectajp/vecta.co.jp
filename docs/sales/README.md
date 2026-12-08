@@ -13,6 +13,10 @@
 
 ファイルの容量・ページ数・SHA-256は [materials/current.json](materials/current.json)、新しい資料の元ファイルと引継ぎ関係は [11月25日版の記録](materials/revisions/20261125-service-overview/README.md) に記録しています。
 
+## セキュリティ資料
+
+セキュリティの説明には、[Swarrowセキュリティ概要・3ページ](materials/files/20261208_Swarrowセキュリティ概要_v1.pdf)（2026年12月8日 v1）を補足資料として使用できます。ISMS認証、CMSの対策、自治体の公開仕様書との対応を収録しています。既存のサービス紹介の版は維持します。編集元はSwarrowの[セキュリティページ](../../apps/swarrow/src/routes/security/+page.svelte)、掲載範囲の確認は[公開方針](../swarrow-security-publication-20261208.md)を参照してください。
+
 ## 用途別の営業パンフレット
 
 2026年11月18日作成・19日改訂のv10です。共通のサービス紹介とは別の資料として版を管理します。
