@@ -184,7 +184,7 @@
     aria-labelledby="boundaries-title"
   >
     <div class="container">
-      <h2 id="boundaries-title">多層防御を支えるクラウド構成</h2>
+      <h2 id="boundaries-title">クラウド基盤と具体的なセキュリティ対策</h2>
       <figure class="architecture-diagram">
         <a
           href="/security/security-controls-20261208-v2.webp"
