@@ -6,14 +6,14 @@
     {
       kind: "identity",
       attack: ["なりすまし"],
-      art: { width: 132, height: 126 },
+      art: { width: 152, height: 134 },
       title: "多要素認証・IP制限",
       description: "CMSサイト別ポリシーで設定",
     },
     {
       kind: "sql",
       attack: ["SQL", "インジェクション"],
-      art: { width: 128, height: 140 },
+      art: { width: 150, height: 148 },
       title: "SQL文と入力値を分離",
       description: "パラメータバインド",
     },
@@ -27,21 +27,21 @@
     {
       kind: "prompt",
       attack: ["プロンプト", "インジェクション"],
-      art: { width: 124, height: 132 },
+      art: { width: 144, height: 140 },
       title: "指示と参照資料を分離",
       description: "AI提案の形式・参照先・操作権限を検証",
     },
     {
       kind: "access",
       attack: ["他組織データの", "不正取得"],
-      art: { width: 119, height: 121 },
+      art: { width: 142, height: 132 },
       title: "APIで対象と権限を照合",
       description: "組織・サイト・役割に応じて制限",
     },
     {
       kind: "url",
       attack: ["不正URLによる", "内部接続"],
-      art: { width: 100, height: 108 },
+      art: { width: 110, height: 108 },
       title: "接続先を検査し内部IPを遮断",
       description: "転送先も再確認し、DNSの検査結果を接続に使用",
     },
@@ -58,10 +58,15 @@
     {
       label: "監視・障害通知",
       art: "operation-monitor",
-      width: 91,
-      height: 90,
+      width: 104,
+      height: 102,
     },
-    { label: "DBバックアップ", art: "operation-backup", width: 85, height: 89 },
+    {
+      label: "DBバックアップ",
+      art: "operation-backup",
+      width: 114,
+      height: 101,
+    },
   ];
 </script>
 
