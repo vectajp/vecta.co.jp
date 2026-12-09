@@ -49,8 +49,8 @@
       kind: "dependency",
       attack: ["脆弱な", "ライブラリ"],
       art: { width: 118, height: 116 },
-      title: "依存を点検し修正版へ更新",
-      description: "HTML処理・CMS開発用WebSocketの依存を更新",
+      title: "脆弱性を継続点検し迅速に更新",
+      description: "開発元のセキュリティ告知を含む脆弱性情報を日次確認",
     },
   ] as const;
 </script>
