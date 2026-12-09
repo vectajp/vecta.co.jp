@@ -28,8 +28,8 @@
       kind: "prompt",
       attack: ["プロンプト", "インジェクション"],
       art: { width: 144, height: 140 },
-      title: "指示と参照資料を分離",
-      description: "AI提案の形式・参照先・操作権限を検証",
+      title: "不正な指示の影響を抑制",
+      description: "利用者の入力・資料を運営側のルールと分離",
     },
     {
       kind: "access",
