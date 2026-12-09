@@ -1,74 +1,67 @@
 <script lang="ts">
-  import {
-    Activity,
-    ArrowRight,
-    Boxes,
-    CodeXml,
-    Database,
-    DatabaseBackup,
-    FileText,
-    FolderLock,
-    Globe,
-    MessageSquareWarning,
-    UserRound,
-  } from "@lucide/svelte";
+  import ArrowBigRight from "@lucide/svelte/icons/arrow-big-right";
   import SecurityDiagram from "./SecurityDiagram.svelte";
 
   const defenses = [
     {
       kind: "identity",
       attack: ["なりすまし"],
-      icon: UserRound,
+      art: { width: 132, height: 126 },
       title: "多要素認証・IP制限",
       description: "CMSサイト別ポリシーで設定",
     },
     {
       kind: "sql",
       attack: ["SQL", "インジェクション"],
-      icon: Database,
+      art: { width: 128, height: 140 },
       title: "SQL文と入力値を分離",
       description: "パラメータバインド",
     },
     {
       kind: "xss",
       attack: ["XSS"],
-      icon: CodeXml,
+      art: { width: 139, height: 126 },
       title: "HTMLのエスケープ・CSP",
       description: "不正なスクリプトの実行を抑制",
     },
     {
       kind: "prompt",
       attack: ["プロンプト", "インジェクション"],
-      icon: MessageSquareWarning,
+      art: { width: 124, height: 132 },
       title: "指示と参照資料を分離",
       description: "AI提案の形式・参照先・操作権限を検証",
     },
     {
       kind: "access",
       attack: ["他組織データの", "不正取得"],
-      icon: FolderLock,
+      art: { width: 119, height: 121 },
       title: "APIで対象と権限を照合",
       description: "組織・サイト・役割に応じて制限",
     },
     {
       kind: "url",
       attack: ["不正URLによる", "内部接続"],
-      icon: Globe,
+      art: { width: 100, height: 108 },
       title: "接続先を検査し内部IPを遮断",
       description: "転送先も再確認し、DNSの検査結果を接続に使用",
     },
     {
       kind: "dependency",
       attack: ["脆弱な", "ライブラリ"],
-      icon: Boxes,
+      art: { width: 118, height: 116 },
       title: "依存を点検し修正版へ更新",
       description: "HTML処理・CMS開発用WebSocketの依存を更新",
     },
   ] as const;
   const operations = [
-    { label: "操作ログ", icon: FileText },
-    { label: "監視・障害通知", icon: Activity },
-    { label: "DBバックアップ", icon: DatabaseBackup },
+    { label: "操作ログ", art: "operation-log", width: 85, height: 88 },
+    {
+      label: "監視・障害通知",
+      art: "operation-monitor",
+      width: 91,
+      height: 90,
+    },
+    { label: "DBバックアップ", art: "operation-backup", width: 85, height: 89 },
   ];
 </script>
 
@@ -80,11 +73,17 @@
     </p>
     <ul class="defenses" aria-label="想定する攻撃と具体的な対策">
       {#each defenses as defense (defense.kind)}
-        {@const Icon = defense.icon}
         <li class="defense-row">
           <div class="attack">
             <span class="attack-icon" aria-hidden="true"
-              ><Icon size={32} strokeWidth={1.6} /></span
+              ><img
+                src={`/security/parts/attack-${defense.kind}.webp`}
+                width={defense.art.width}
+                height={defense.art.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              ></span
             >
             <span class="attack-name">
               {#each defense.attack as part (part)}
@@ -93,7 +92,11 @@
             </span>
           </div>
           <span class="connector" aria-hidden="true"
-            ><ArrowRight size={22} /></span
+            ><ArrowBigRight
+              size={28}
+              fill="currentColor"
+              strokeWidth={0}
+            /></span
           >
           <div class="protection">
             <div class="copy">
@@ -110,9 +113,15 @@
     </ul>
     <ul class="operations" aria-label="運用を支える対策">
       {#each operations as operation (operation.label)}
-        {@const Icon = operation.icon}
         <li>
-          <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+          <img
+            src={`/security/parts/${operation.art}.webp`}
+            width={operation.width}
+            height={operation.height}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
           <span>{operation.label}</span>
         </li>
       {/each}
@@ -151,30 +160,38 @@
   }
   .defense-row {
     display: grid;
-    grid-template-columns: 168px 22px minmax(0, 1fr);
+    grid-template-columns: 250px 28px minmax(0, 1fr);
     align-items: stretch;
     gap: 10px;
   }
   .attack {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 8px;
-    padding: 16px;
+    padding: 12px 14px;
     border: 1px solid #c3e1f4;
     border-radius: 12px;
-    background: #dff0fc;
-    text-align: center;
+    background: linear-gradient(125deg, #d7efff, #bee3fb);
+    text-align: left;
   }
   .attack-icon {
     display: flex;
     flex: 0 0 auto;
+    order: 1;
     color: #23577b;
+  }
+  .attack-icon img {
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
   }
   .attack-name {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1.65;
@@ -191,10 +208,10 @@
     align-items: center;
     gap: 24px;
     min-width: 0;
-    padding: 16px 20px;
+    padding: 14px 20px;
     border: 1px solid #c6e9dd;
     border-radius: 12px;
-    background: #e5f7ef;
+    background: linear-gradient(110deg, #dffaf0, #c1f3e1);
   }
   h3 {
     margin: 0;
@@ -226,7 +243,7 @@
     padding: 20px 16px;
     border: 1px solid #d4e4ef;
     border-radius: 12px;
-    background: #fff;
+    background: #f3f8ff;
     list-style: none;
   }
   .operations li {
@@ -241,13 +258,15 @@
   .operations li + li {
     border-left: 1px solid #d4e4ef;
   }
-  .operations :global(svg) {
+  .operations img {
     flex: 0 0 auto;
-    color: #2366a0;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
   }
   @media (max-width: 1000px) {
     .defense-row {
-      grid-template-columns: 148px 18px minmax(0, 1fr);
+      grid-template-columns: 164px 18px minmax(0, 1fr);
       gap: 8px;
     }
     .attack {
@@ -255,6 +274,9 @@
       justify-content: center;
       gap: 8px;
       text-align: center;
+    }
+    .attack-name {
+      align-items: center;
     }
     .protection {
       grid-template-columns: minmax(0, 1fr);
@@ -281,13 +303,14 @@
       border-radius: 12px 12px 0 0;
       text-align: left;
     }
-    .attack-icon :global(svg) {
-      width: 24px;
-      height: 24px;
+    .attack-icon img {
+      width: 44px;
+      height: 44px;
     }
     .attack-name {
       flex-direction: row;
       flex-wrap: wrap;
+      align-items: flex-start;
     }
     .connector {
       display: none;
