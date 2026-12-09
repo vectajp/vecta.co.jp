@@ -65,7 +65,7 @@
   .diagram {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
     min-width: 0;
   }
   img {
@@ -73,11 +73,6 @@
     width: 100%;
     max-width: 360px;
     height: auto;
-  }
-  @media (max-width: 1000px) {
-    .diagram {
-      justify-content: flex-start;
-    }
   }
   @media (max-width: 600px) {
     img {

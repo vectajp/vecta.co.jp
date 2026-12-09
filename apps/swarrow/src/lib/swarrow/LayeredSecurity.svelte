@@ -131,18 +131,28 @@
 
 <style>
   .layered-security {
-    padding-block: clamp(40px, 5vw, 64px);
-    background: #f2f7fa;
+    padding-block: clamp(40px, 5vw, 72px);
+    background: #f5f9fc;
     color: var(--sc-navy);
   }
   .container {
-    width: min(1160px, calc(100% - 48px));
+    box-sizing: border-box;
+    width: min(1224px, calc(100% - 48px));
     margin-inline: auto;
+    padding: clamp(24px, 3vw, 36px);
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #edf7ff 0, #fff 28%, #fff 80%, #f2f8ff);
+    box-shadow:
+      0 16px 40px -24px #234a6b52,
+      0 2px 6px #234a6b0a;
   }
   h2 {
     margin: 0;
     font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-weight: 800;
     line-height: 1.5;
+    letter-spacing: -0.025em;
   }
   .lead {
     max-width: 75ch;
@@ -153,97 +163,129 @@
   }
   .defenses {
     display: grid;
-    gap: 12px;
+    gap: 14px;
     margin: 28px 0 0;
     padding: 0;
     list-style: none;
   }
   .defense-row {
     display: grid;
-    grid-template-columns: 250px 28px minmax(0, 1fr);
+    grid-template-columns: 300px 24px minmax(0, 1fr);
     align-items: stretch;
     gap: 10px;
   }
   .attack {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 12px 14px;
-    border: 1px solid #c3e1f4;
-    border-radius: 12px;
-    background: linear-gradient(125deg, #d7efff, #bee3fb);
-    text-align: left;
+    padding: 16px 18px;
+    border: 1px solid #d1e9fb;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #e7f5ff, #c4e5fd 85%);
+    box-shadow:
+      inset 0 1px 0 #ffffffd9,
+      0 3px 5px -4px #26659d52;
   }
   .attack-icon {
     display: flex;
     flex: 0 0 auto;
     order: 1;
-    color: #23577b;
   }
   .attack-icon img {
     display: block;
-    width: 76px;
-    height: 76px;
+    width: 96px;
+    height: 96px;
     object-fit: contain;
   }
   .attack-name {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.65;
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.6;
+    letter-spacing: -0.035em;
+  }
+  .attack-name span {
+    white-space: nowrap;
   }
   .connector {
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #159976;
+    color: #08af7f;
+    filter: drop-shadow(0 2px 1px #087e5d1a);
+  }
+  .connector :global(svg) {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
   }
   .protection {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: 24px;
+    gap: 16px;
     min-width: 0;
-    padding: 14px 20px;
-    border: 1px solid #c6e9dd;
-    border-radius: 12px;
-    background: linear-gradient(110deg, #dffaf0, #c1f3e1);
+    min-height: 148px;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    border: 1px solid #c0efde;
+    border-radius: 16px;
+    background: linear-gradient(125deg, #e3fbef, #cef7e7 70%, #c4f3e1);
+    box-shadow:
+      inset 0 1px 0 #ffffffd9,
+      0 3px 5px -4px #1389684d;
+  }
+  .copy {
+    min-width: 0;
   }
   h3 {
     margin: 0;
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.6;
+    color: #071e3b;
+    font-size: 1.3125rem;
+    font-weight: 800;
+    line-height: 1.55;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
   }
   .copy p {
-    margin: 6px 0 0;
-    color: var(--sc-text-secondary);
-    font-size: 0.9375rem;
+    display: inline-block;
+    margin: 8px 0 0;
+    padding: 6px 10px;
+    border: 1px solid #ffffffb3;
+    border-radius: 10px;
+    background: #ffffffd9;
+    color: #243c53;
+    font-size: 0.875rem;
+    font-weight: 600;
     line-height: 1.75;
+    box-shadow: 0 2px 3px #208b6808;
   }
   .scope {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 2px 8px;
-    border-radius: 5px;
-    background: #d5eaff;
-    color: #1e5792;
+    display: table;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border: 1px solid #a9ceef;
+    border-radius: 8px;
+    background: linear-gradient(#ebf6ff, #d2eaff);
+    color: #174f83;
     font-size: 0.75rem;
-    line-height: 1.65;
+    font-weight: 700;
+    line-height: 1.6;
   }
   .operations {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin: 16px 0 0;
-    padding: 20px 16px;
-    border: 1px solid #d4e4ef;
-    border-radius: 12px;
-    background: #f3f8ff;
+    margin: 20px 0 0;
+    padding: 18px 16px;
+    border: 1px solid #c1dcf1;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #f2f9ff, #e4f2ff);
+    box-shadow: inset 0 1px 0 #fff;
     list-style: none;
   }
   .operations li {
@@ -252,89 +294,112 @@
     justify-content: center;
     gap: 12px;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 800;
     line-height: 1.65;
+    letter-spacing: -0.02em;
   }
   .operations li + li {
-    border-left: 1px solid #d4e4ef;
+    border-left: 1px solid #bcd6eb;
   }
   .operations img {
     flex: 0 0 auto;
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     object-fit: contain;
   }
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
     .defense-row {
-      grid-template-columns: 164px 18px minmax(0, 1fr);
+      grid-template-columns: 180px 20px minmax(0, 1fr);
       gap: 8px;
     }
     .attack {
       flex-direction: column;
       justify-content: center;
-      gap: 8px;
+      padding: 20px 14px;
       text-align: center;
     }
     .attack-name {
       align-items: center;
     }
+    .attack-icon img {
+      width: 72px;
+      height: 72px;
+    }
+    .attack-name {
+      font-size: 1rem;
+    }
     .protection {
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 14px;
       padding: 20px;
     }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 760px) {
     .container {
       width: calc(100% - 32px);
+      padding: 24px 16px;
+      border-radius: 20px;
     }
     .defenses {
-      gap: 20px;
+      gap: 18px;
       margin-top: 24px;
     }
     .defense-row {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
+      filter: drop-shadow(0 3px 4px #163d5b0a);
     }
     .attack {
       flex-direction: row;
-      justify-content: flex-start;
+      justify-content: space-between;
       padding: 10px 16px;
-      border-radius: 12px 12px 0 0;
       text-align: left;
+      border-radius: 14px 14px 0 0;
     }
     .attack-icon img {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
     }
     .attack-name {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: flex-start;
+      display: block;
+      font-size: 1rem;
+      line-height: 1.5;
     }
     .connector {
       display: none;
     }
     .protection {
       gap: 16px;
+      min-height: auto;
       padding: 16px;
       border-top: 0;
-      border-radius: 0 0 12px 12px;
+      border-radius: 0 0 14px 14px;
     }
     h3 {
-      font-size: 1.0625rem;
+      font-size: 1.125rem;
+      letter-spacing: -0.04em;
+    }
+    .copy p {
+      margin-top: 7px;
+      font-size: 0.8125rem;
     }
     .operations {
-      gap: 8px;
-      padding: 16px 8px;
+      gap: 0;
+      padding: 16px 0;
+      border-radius: 14px;
     }
     .operations li {
       flex-direction: column;
       gap: 8px;
-      padding-inline: 4px;
-      font-size: 0.8125rem;
+      padding-inline: 6px;
+      font-size: 0.75rem;
+      line-height: 1.6;
       text-align: center;
       text-wrap: balance;
+    }
+    .operations img {
+      width: 44px;
+      height: 44px;
     }
   }
 </style>
