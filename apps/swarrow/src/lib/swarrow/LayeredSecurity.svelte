@@ -131,6 +131,8 @@
 
 <style>
   .layered-security {
+    --security-title-size: 1.375rem;
+    --security-copy-size: 1rem;
     padding-block: clamp(40px, 5vw, 72px);
     background: #f5f9fc;
     color: var(--sc-navy);
@@ -170,7 +172,7 @@
   }
   .defense-row {
     display: grid;
-    grid-template-columns: 300px 24px minmax(0, 1fr);
+    grid-template-columns: 320px 24px minmax(0, 1fr);
     align-items: stretch;
     gap: 10px;
   }
@@ -202,7 +204,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    font-size: 1.125rem;
+    font-size: var(--security-title-size);
     font-weight: 800;
     line-height: 1.6;
     letter-spacing: -0.035em;
@@ -245,7 +247,7 @@
   h3 {
     margin: 0;
     color: #071e3b;
-    font-size: 1.3125rem;
+    font-size: var(--security-title-size);
     font-weight: 800;
     line-height: 1.55;
     letter-spacing: -0.035em;
@@ -259,7 +261,7 @@
     border-radius: 10px;
     background: #ffffffd9;
     color: #243c53;
-    font-size: 0.875rem;
+    font-size: var(--security-copy-size);
     font-weight: 600;
     line-height: 1.75;
     box-shadow: 0 2px 3px #208b6808;
@@ -272,7 +274,7 @@
     border-radius: 8px;
     background: linear-gradient(#ebf6ff, #d2eaff);
     color: #174f83;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.6;
   }
@@ -293,7 +295,7 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: 800;
     line-height: 1.65;
     letter-spacing: -0.02em;
@@ -308,8 +310,11 @@
     object-fit: contain;
   }
   @media (max-width: 1100px) {
+    .layered-security {
+      --security-title-size: 1.25rem;
+    }
     .defense-row {
-      grid-template-columns: 180px 20px minmax(0, 1fr);
+      grid-template-columns: 192px 20px minmax(0, 1fr);
       gap: 8px;
     }
     .attack {
@@ -325,9 +330,6 @@
       width: 72px;
       height: 72px;
     }
-    .attack-name {
-      font-size: 1rem;
-    }
     .protection {
       grid-template-columns: minmax(0, 1fr);
       gap: 14px;
@@ -335,6 +337,9 @@
     }
   }
   @media (max-width: 760px) {
+    .layered-security {
+      --security-copy-size: 0.9375rem;
+    }
     .container {
       width: calc(100% - 32px);
       padding: 24px 16px;
@@ -362,7 +367,6 @@
     }
     .attack-name {
       display: block;
-      font-size: 1rem;
       line-height: 1.5;
     }
     .connector {
@@ -376,12 +380,10 @@
       border-radius: 0 0 14px 14px;
     }
     h3 {
-      font-size: 1.125rem;
       letter-spacing: -0.04em;
     }
     .copy p {
       margin-top: 7px;
-      font-size: 0.8125rem;
     }
     .operations {
       gap: 0;
@@ -392,7 +394,7 @@
       flex-direction: column;
       gap: 8px;
       padding-inline: 6px;
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       line-height: 1.6;
       text-align: center;
       text-wrap: balance;
