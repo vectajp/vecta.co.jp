@@ -53,21 +53,6 @@
       description: "HTML処理・CMS開発用WebSocketの依存を更新",
     },
   ] as const;
-  const operations = [
-    { label: "操作ログ", art: "operation-log", width: 85, height: 88 },
-    {
-      label: "監視・障害通知",
-      art: "operation-monitor",
-      width: 104,
-      height: 102,
-    },
-    {
-      label: "DBバックアップ",
-      art: "operation-backup",
-      width: 114,
-      height: 101,
-    },
-  ];
 </script>
 
 <section class="layered-security" aria-labelledby="layered-security-title">
@@ -113,21 +98,6 @@
             </div>
             <SecurityDiagram kind={defense.kind} />
           </div>
-        </li>
-      {/each}
-    </ul>
-    <ul class="operations" aria-label="運用を支える対策">
-      {#each operations as operation (operation.label)}
-        <li>
-          <img
-            src={`/security/parts/${operation.art}.webp`}
-            width={operation.width}
-            height={operation.height}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          >
-          <span>{operation.label}</span>
         </li>
       {/each}
     </ul>
@@ -283,37 +253,6 @@
     font-weight: 700;
     line-height: 1.6;
   }
-  .operations {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 20px 0 0;
-    padding: 18px 16px;
-    border: 1px solid #c1dcf1;
-    border-radius: 16px;
-    background: linear-gradient(115deg, #f2f9ff, #e4f2ff);
-    box-shadow: inset 0 1px 0 #fff;
-    list-style: none;
-  }
-  .operations li {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 1.125rem;
-    font-weight: 800;
-    line-height: 1.65;
-    letter-spacing: -0.02em;
-  }
-  .operations li + li {
-    border-left: 1px solid #bcd6eb;
-  }
-  .operations img {
-    flex: 0 0 auto;
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-  }
   @media (max-width: 1100px) {
     .layered-security {
       --security-title-size: 1.25rem;
@@ -389,24 +328,6 @@
     }
     .copy p {
       margin-top: 7px;
-    }
-    .operations {
-      gap: 0;
-      padding: 16px 0;
-      border-radius: 14px;
-    }
-    .operations li {
-      flex-direction: column;
-      gap: 8px;
-      padding-inline: 6px;
-      font-size: 0.875rem;
-      line-height: 1.6;
-      text-align: center;
-      text-wrap: balance;
-    }
-    .operations img {
-      width: 44px;
-      height: 44px;
     }
   }
 </style>
