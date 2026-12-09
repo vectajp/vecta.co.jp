@@ -50,75 +50,64 @@
       icon: Database,
       title: "バックアップと時点復旧",
       body: "業務データベースは日次の自動バックアップを7世代保持。時点を指定して復旧するためのログを7日間保持しています。",
-      detail: "本番設定・実行履歴・一時DBへの復元を確認",
+      detail: "日次7世代・復旧用ログ7日間",
     },
   ];
   const requirements = [
     {
       title: "秘密情報・実行権限の管理",
       capability: "Google Secret Managerとサービスアカウントを利用",
-      status: "本番設定確認",
       note: "管理APIとCMSの実行環境からSecret Managerを参照します。秘密情報へのアクセスはIAMで管理します。",
     },
     {
       title: "多要素認証・接続元制限",
       capability: "CMSのサイト別ポリシーで設定",
-      status: "機能あり",
-      note: "適用対象・許可IP・必須化の開始日は導入時に設定します。既存SSOへの接続は別途確認します。",
+      note: "適用対象・許可IP・必須化の開始日を、導入先の運用に合わせて設定できます。",
     },
     {
       title: "利用者の役割と権限の管理",
       capability: "役割・所属・対象サイトに応じた制御",
-      status: "機能あり",
       note: "画面とAPIの両方で操作権限を確認します。",
     },
     {
       title: "SQLインジェクションへの対策",
       capability: "CMSのDB処理でSQL文と入力値を分離",
-      status: "実装確認",
       note: "検索条件などの入力値はSQL文へ直接連結せず、パラメータとして渡します。SQLAlchemyのクエリ生成と値のバインドを利用します。",
     },
     {
       title: "XSS・不正スクリプトへの対策",
       capability: "HTMLのエスケープとCSPによる実行制限",
-      status: "実装確認",
       note: "CMSのMarkdown内にある生のHTMLは実行せず、文字列のエスケープやURLの検証を行います。公開ページではCSPにより実行できるスクリプトを制限します。",
     },
     {
       title: "外部URLから内部への接続を制限",
       capability: "接続先IPの検査とDNSの検査結果を使った接続",
-      status: "実装確認",
       note: "対象の本文・画像取得、robots.txt確認では、内部IPやクラウドのメタデータ宛ての接続を拒否します。リダイレクト先も検査し、DNSの検査後に別の接続先へすり替わるリスクを抑えます。",
     },
     {
       title: "プロンプトインジェクションへの対策",
       capability: "指示と参照資料を分離し、AI提案を検証",
-      status: "実装確認",
       note: "回答生成では質問・検索資料・画像を参照情報として扱う指示を分離します。CMS・LINEのAI提案は出力形式・参照先・操作権限を検証し、保存・公開・配信は別の操作とします。不正な指示によるリスクを低減する対策です。",
     },
     {
       title: "操作ログの記録・提示",
       capability: "監査ログの記録とCSV出力",
-      status: "機能あり",
-      note: "保管期間と定期点検の方法は別途設計します。2年間保管などの条件は個別に確認します。",
+      note: "操作者・日時・操作内容・対象を記録し、サイト単位で監査ログをCSV出力できます。",
     },
     {
       title: "バックアップ・復旧への備え",
       capability: "DBの日次7世代バックアップと7日間の復旧用ログ",
-      status: "本番設定確認",
-      note: "業務DBのバックアップを一時DBに復元し、主要データの読み取りを確認しています。ファイルの復旧、遠隔地保存、復旧時間は対象と条件を確認します。",
+      note: "業務DBを日次でバックアップし、時点を指定した復旧に対応します。本番バックアップから一時DBへの復元と、主要データの読み取りを検証しています。",
     },
     {
       title: "脆弱性の点検と是正",
-      capability: "依存ライブラリと応答設定を点検する仕組み",
-      status: "運用確認が必要",
-      note: "ソースの依存と記録した実行環境の依存を分けて点検します。修正版への更新後は関連テストを実行します。実際の配備版との照合、OS全体の点検、第三者診断は別途確認します。",
+      capability: "依存ライブラリと公開CMSの応答設定を自動点検",
+      note: "対象の依存ライブラリを既知の脆弱性情報と定期的に照合し、CMSの公開ページの応答設定も点検します。修正版への更新後は関連テストを実行します。",
     },
     {
       title: "監視・障害通知",
       capability: "死活・エラーログ・証明書期限の監視とメール通知",
-      status: "本番設定確認",
-      note: "外部HTTPSチェック、アラート条件、通知先の有効化を確認しています。監視対象と条件は機能ごとに設定します。有人保守は平日の営業時間内を基本とし、夜間休日の対応と復旧目標は個別に定めます。",
+      note: "HTTPSの応答、CMSの応答内容・証明書期限、対象サービスのエラーログを監視し、異常時にメール通知する設定です。有人保守は平日の営業時間内を基本とします。",
     },
   ];
 </script>
@@ -183,7 +172,7 @@
     <div class="container">
       <h2 id="safeguards-title">日々の管理業務を守る対策</h2>
       <p class="section-lead">
-        CMSの主な実装を確認した機能です。認証・接続元制限・承認の必須化などは、導入先の運用に合わせて設定します。
+        CMSの管理業務を支えるセキュリティ機能です。認証・接続元制限・承認の必須化などは、導入先の運用に合わせて設定します。
       </p>
       <div class="safeguard-grid">
         {#each safeguards as safeguard (safeguard.title)}
@@ -263,7 +252,7 @@
     <div class="container">
       <h2 id="requirements-title">セキュリティ機能と対応範囲</h2>
       <p class="section-lead">
-        Swarrowで利用できるセキュリティ機能と、導入内容に合わせて設計・確認する条件をご案内します。
+        Swarrowで利用できるセキュリティ機能と、それぞれの適用範囲をご案内します。
       </p>
       <div class="requirement-list">
         {#each requirements as requirement (requirement.title)}
@@ -272,25 +261,11 @@
               <h3>{requirement.title}</h3>
             </div>
             <div>
-              <span
-                class="status"
-                class:needs-review={requirement.status === "個別設計" || requirement.status === "運用確認が必要"}
-                >{requirement.status}</span
-              >
               <p class="capability">{requirement.capability}</p>
               <p class="requirement-note">{requirement.note}</p>
             </div>
           </article>
         {/each}
-      </div>
-      <div class="contract-scope">
-        <h3>案件ごとに設計・確認する条件</h3>
-        <p>
-          WAFの構成、自治体情報セキュリティクラウドとの接続、既存のシングルサインオン、ログの保管期間、遠隔地バックアップ、第三者診断、24時間の有人対応などは、仕様書と契約条件に合わせて確認します。
-        </p>
-        <p>
-          対象機能・適用範囲・運用条件は、導入内容と契約に合わせて確認します。
-        </p>
       </div>
     </div>
   </section>
@@ -331,11 +306,8 @@
     aria-labelledby="references-title"
   >
     <div class="container">
-      <h2 id="references-title">参考ガイドラインと漏えい事例からの確認事項</h2>
+      <h2 id="references-title">参考ガイドラインと漏えい事例</h2>
       {@render referenceList()}
-      <p class="scope-note">
-        国内の公表事例から、認証の例外、侵入後の権限、クラウドの公開設定、バックアップの保護も確認対象としています。MFAが利用できることと全管理者に適用済みであること、バックアップの成功と本番の復旧試験の完了は、それぞれ区別します。
-      </p>
       <ul class="references">
         <li>
           <a href="https://www.askullogist.co.jp/pdf/20251212.pdf"
@@ -549,38 +521,13 @@
     padding: 28px 0;
     border-bottom: 1px solid var(--sc-border);
   }
-  .status {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 4px;
-    background: #e4f3eb;
-    color: #1b5c3c;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .status.needs-review {
-    background: #f3eee4;
-    color: #6c4f18;
-  }
   .capability {
-    margin-top: 8px;
     font-weight: 700;
   }
   .requirement-note {
     color: var(--sc-text-secondary);
     font-size: 14px;
     margin-top: 6px;
-  }
-  .contract-scope {
-    margin-top: 32px;
-    padding: 24px;
-    background: #f4f7fa;
-    border-radius: 10px;
-  }
-  .contract-scope p {
-    margin-top: 12px;
-    font-size: 14px;
-    color: var(--sc-text-secondary);
   }
   .certification-section {
     background: #f2f7fa;
@@ -717,7 +664,6 @@
     .boundary-copy p,
     .capability,
     .requirement-note,
-    .contract-scope p,
     .source,
     .scope-note,
     .verified-record p,
@@ -739,8 +685,7 @@
     }
     .certification-summary p,
     .certification-summary a,
-    .date,
-    .status {
+    .date {
       font-size: 10px;
     }
     .safeguard-grid {
@@ -777,11 +722,6 @@
     .requirement {
       padding-block: 16px;
       gap: 24px;
-      break-inside: avoid;
-    }
-    .contract-scope {
-      padding: 16px;
-      margin-top: 20px;
       break-inside: avoid;
     }
     .security-page :global(.certification) {
