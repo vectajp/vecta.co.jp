@@ -69,12 +69,7 @@
           <img src="/swarrow/icon.png" alt="" width="120" height="120">
           {inquiryProducts[product]}
         </p>
-        <div class:hero-summary={product === "cms"}>
-          <p class="lead">{content.lead}</p>
-          {#if product === "cms"}
-            <AccessibilityBadge />
-          {/if}
-        </div>
+        <p class="lead">{content.lead}</p>
       </div>
       <figure class="hero-media">
         <a
@@ -93,7 +88,11 @@
             fetchpriority="high"
           >
         </a>
-        <figcaption>{content.caption}</figcaption>
+        {#if product === "cms"}
+          <AccessibilityBadge />
+        {:else}
+          <figcaption>{content.caption}</figcaption>
+        {/if}
       </figure>
     </div>
   </section>
@@ -266,16 +265,27 @@
   .cms .lead {
     font-size: clamp(18px, 1.5vw, 22px);
   }
-  .hero-summary {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-top: 24px;
+  .cms .hero-background img {
+    opacity: 0.72;
+    filter: saturate(0.7);
   }
-  .hero-summary .lead {
-    flex: 1;
-    min-width: 0;
-    margin-top: 0;
+  .cms .hero-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(206px, 16.5vw, 240px);
+    align-items: start;
+    column-gap: 12px;
+    container-type: inline-size;
+  }
+  .cms .device-link {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 861px) {
+    .cms .device-link {
+      margin-block-start: clamp(32px, 4vw, 64px);
+    }
+    .cms .hero-media {
+      padding-block-end: 12px;
+    }
   }
   .screen-link {
     display: block;
@@ -469,19 +479,18 @@
       max-width: 650px;
       line-height: 1.85;
     }
-    .hero-summary {
-      gap: 16px;
-      margin-top: 20px;
-      text-align: left;
-    }
-    .hero-summary .lead {
-      margin-top: 0;
-      font-size: 15px;
+    .cms .lead {
+      margin-inline: auto;
     }
     .hero-media {
       width: calc(100% + 24px);
       max-width: 720px;
       margin-inline: -12px;
+    }
+    .cms .hero-media {
+      margin-inline: auto;
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr) clamp(160px, 49vw, 214px);
     }
     figcaption {
       font-size: 13px;
@@ -561,13 +570,6 @@
     .related {
       font-size: 17px;
       margin-top: 28px;
-    }
-  }
-  @media (max-width: 600px) {
-    .hero-summary {
-      flex-direction: column;
-      gap: 12px;
-      text-align: center;
     }
   }
 </style>

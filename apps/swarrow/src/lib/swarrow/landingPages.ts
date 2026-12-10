@@ -47,7 +47,7 @@ export const landingPages = {
     heroBackgroundMobile: "/cms/hero-riverside-mobile-v2.webp",
     heroImageAlt:
       "中央のホームページを確認しながらページ構成と表示設定を編集するSwarrowSiteのイメージ",
-    caption: "SwarrowSiteのホームページ編集イメージ",
+    caption: null,
     featureTitle: "ホームページの更新をまとめて管理",
     features: [
       {

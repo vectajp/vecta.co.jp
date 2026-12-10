@@ -176,8 +176,23 @@
   <div class="container">
     <h2 id="site-accessibility-title">アクセシビリティをAIでチェック・改善</h2>
     <p class="lead">
-      公開前の自動チェックとAIの改善提案で、画像の説明・見出し・表・リンクなどを確認。問題箇所・理由・修正案を見ながら直せるため、差し戻しや確認の負担を減らします。
+      総務省「みんなの公共サイト運用ガイドライン（2024年版）」に沿って、JIS X
+      8341-3:2016の適合レベルAA準拠に向けた確認を支援します。公開前に画像の説明・見出し・表・リンクの指摘と修正案を確認し、キーボード操作や読み上げは人が確かめた結果を記録できます。
     </p>
+    <ul class="guideline-sources" aria-label="総務省の出典">
+      <li>
+        <a
+          href="https://www.soumu.go.jp/info-accessibility-portal/webaccessibility/guideline/"
+          >総務省のガイドライン掲載ページ</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://www.soumu.go.jp/info-accessibility-portal/webaccessibility/assets/documents/webaccessibility/guideline/guideline_2024.pdf"
+          >みんなの公共サイト運用ガイドライン 2024年版（PDF）</a
+        >
+      </li>
+    </ul>
     <AccessibilityExample />
   </div>
 </section>
@@ -345,6 +360,20 @@
   }
   .management {
     background: var(--sc-bg-light);
+  }
+  .guideline-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 0;
+    margin: 12px 0 0;
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+  .guideline-sources a {
+    color: var(--sc-navy);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .accessibility {
     background: var(--sc-bg-light);
