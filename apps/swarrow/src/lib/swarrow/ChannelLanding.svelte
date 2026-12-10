@@ -1,5 +1,6 @@
 <script lang="ts">
   import { inquiryProducts } from "@vecta/site-content/inquiries";
+  import AccessibilityBadge from "./AccessibilityBadge.svelte";
   import CmsDetails from "./CmsDetails.svelte";
   import CmsFaq from "./CmsFaq.svelte";
   import { site, siteName } from "./content";
@@ -68,7 +69,12 @@
           <img src="/swarrow/icon.png" alt="" width="120" height="120">
           {inquiryProducts[product]}
         </p>
-        <p class="lead">{content.lead}</p>
+        <div class:hero-summary={product === "cms"}>
+          <p class="lead">{content.lead}</p>
+          {#if product === "cms"}
+            <AccessibilityBadge />
+          {/if}
+        </div>
       </div>
       <figure class="hero-media">
         <a
@@ -259,6 +265,17 @@
   }
   .cms .lead {
     font-size: clamp(18px, 1.5vw, 22px);
+  }
+  .hero-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .hero-summary .lead {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
   }
   .screen-link {
     display: block;
@@ -452,6 +469,15 @@
       max-width: 650px;
       line-height: 1.85;
     }
+    .hero-summary {
+      gap: 16px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .hero-summary .lead {
+      margin-top: 0;
+      font-size: 15px;
+    }
     .hero-media {
       width: calc(100% + 24px);
       max-width: 720px;
@@ -535,6 +561,13 @@
     .related {
       font-size: 17px;
       margin-top: 28px;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-summary {
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
     }
   }
 </style>
