@@ -38,7 +38,7 @@ export const landingPages = {
   cms: {
     title: "自治体ホームページCMS",
     pageTitle: "SwarrowSite｜自治体ホームページCMS | Swarrow",
-    lead: "部品の配置やサイズを調整し、ホームページを柔軟に構成。公開前の自動チェックとAI修正支援で、AA準拠に向けた運用もサポートします。",
+    lead: "ホームページの編集・承認・公開と、AI窓口への情報反映をまとめて管理します。",
     image: "/cms/management.jpg",
     imageWidth: 1440,
     imageHeight: 900,
@@ -58,7 +58,7 @@ export const landingPages = {
       {
         icon: "approval",
         title: "自動チェックとAI修正支援",
-        body: "アクセシビリティの問題箇所と改善案を確認し、AA準拠に向けた修正を支援。承認を経て公開できます。",
+        body: "見出し・画像・表・リンクを自動チェック。AIの改善提案で修正を支援し、確認・承認を経て公開できます。",
       },
       {
         icon: "publish",

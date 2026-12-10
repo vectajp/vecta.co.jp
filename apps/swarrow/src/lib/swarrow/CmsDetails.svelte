@@ -4,6 +4,7 @@
   import FileText from "@lucide/svelte/icons/file-text";
   import ImageIcon from "@lucide/svelte/icons/image";
   import Sparkles from "@lucide/svelte/icons/sparkles";
+  import AccessibilityExample from "./AccessibilityExample.svelte";
 
   const parts = [
     { name: "メイン表示", kind: "main" },
@@ -27,23 +28,6 @@
       title: "職員が確認して公開",
       body: "保存・承認・公開は職員が操作",
       icon: ClipboardCheck,
-    },
-  ];
-  const accessibilitySteps = [
-    {
-      title: "公開前に自動チェック",
-      body: "見出し・画像の説明・表・リンクなどをチェックし、問題箇所を見つけます。",
-      icon: ClipboardCheck,
-    },
-    {
-      title: "AIが改善案を提案",
-      body: "画像や文章の内容も確認し、指摘の理由と修正案をわかりやすく提示します。",
-      icon: Sparkles,
-    },
-    {
-      title: "修正して承認・公開",
-      body: "提案を確認して下書きを修正。作成者と承認者が内容を確認して公開します。",
-      icon: FileText,
     },
   ];
 </script>
@@ -190,32 +174,11 @@
   aria-labelledby="site-accessibility-title"
 >
   <div class="container">
-    <h2 id="site-accessibility-title">
-      自動チェックとAI修正支援でAA準拠をサポート
-    </h2>
+    <h2 id="site-accessibility-title">アクセシビリティをAIでチェック・改善</h2>
     <p class="lead">
-      JIS X
-      8341-3:2016の適合レベルAA準拠に向けて、公開前のチェックから改善まで支援。問題箇所・理由・修正案を確認でき、職員の確認と差し戻しの負担を減らします。
+      公開前の自動チェックとAIの改善提案で、画像の説明・見出し・表・リンクなどを確認。問題箇所・理由・修正案を見ながら直せるため、差し戻しや確認の負担を減らします。
     </p>
-    <ol class="assistant-flow">
-      {#each accessibilitySteps as step, index (step.title)}
-        <li>
-          <span class="step-icon"
-            ><step.icon size={34} stroke-width={1.5} aria-hidden="true" /></span
-          >
-          <h3>{step.title}</h3>
-          <p>{step.body}</p>
-          {#if index < accessibilitySteps.length - 1}
-            <ArrowRight
-              class="flow-arrow"
-              size={26}
-              stroke-width={1.5}
-              aria-hidden="true"
-            />
-          {/if}
-        </li>
-      {/each}
-    </ol>
+    <AccessibilityExample />
   </div>
 </section>
 
@@ -385,6 +348,10 @@
   }
   .accessibility {
     background: var(--sc-bg-light);
+  }
+  .accessibility h2 {
+    scroll-margin-top: 144px;
+    text-wrap: balance;
   }
   .management h2 {
     font-size: clamp(26px, 2.5vw, 36px);
