@@ -14,8 +14,8 @@
 <style>
   .accessibility-badge {
     display: block;
-    flex: 0 0 200px;
-    width: 200px;
+    grid-area: 2 / 2;
+    margin-block-start: -13cqi;
     border-radius: 50%;
   }
   img {
@@ -31,11 +31,5 @@
   .accessibility-badge:focus-visible {
     outline: 3px solid var(--sc-blue);
     outline-offset: 3px;
-  }
-  @media (max-width: 860px) {
-    .accessibility-badge {
-      flex-basis: 180px;
-      width: 180px;
-    }
   }
 </style>
