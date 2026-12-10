@@ -90,8 +90,9 @@
         </a>
         {#if product === "cms"}
           <AccessibilityBadge />
+        {:else}
+          <figcaption>{content.caption}</figcaption>
         {/if}
-        <figcaption>{content.caption}</figcaption>
       </figure>
     </div>
   </section>
@@ -278,18 +279,12 @@
   .cms .device-link {
     grid-column: 1 / -1;
   }
-  .cms .hero-media figcaption {
-    grid-area: 2 / 1;
-    justify-self: end;
-    text-align: end;
-    text-wrap: balance;
-  }
   @media (min-width: 861px) {
     .cms .device-link {
       margin-block-start: clamp(32px, 4vw, 64px);
     }
-    .cms .hero-media figcaption {
-      margin-block-start: 0;
+    .cms .hero-media {
+      padding-block-end: 12px;
     }
   }
   .screen-link {
