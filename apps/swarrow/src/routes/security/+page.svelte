@@ -200,13 +200,13 @@
       <h2 id="boundaries-title">クラウド基盤と具体的なセキュリティ対策</h2>
       <figure class="architecture-diagram">
         <a
-          href="/security/security-controls-20261210.webp"
+          href="/security/security-controls-20261210-no-note.webp"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="セキュリティ対策の図を拡大して見る"
         >
           <img
-            src="/security/security-controls-20261210.webp"
+            src="/security/security-controls-20261210-no-note.webp"
             alt="Swarrowのセキュリティ対策。設定に応じた多要素認証・IP制限、秘密情報とアクセス権限の管理、APIでの組織・サイト・役割の確認、公開情報と申込情報の分離、稼働・エラーログ・証明書期限の監視と通知、業務DBの日次7世代バックアップと復旧ログ7日。利用するクラウド基盤はGoogle Cloud・AWS・Azure。"
             width="1536"
             height="1024"
