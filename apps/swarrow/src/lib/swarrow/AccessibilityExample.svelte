@@ -1,6 +1,5 @@
 <script lang="ts">
   import Sparkles from "@lucide/svelte/icons/sparkles";
-  import AccessibilityDemo from "./AccessibilityDemo.svelte";
 </script>
 
 <div class="accessibility-experience">
@@ -59,8 +58,6 @@
     <p class="suggestion"><span>改善提案</span>より伝わりやすくする提案</p>
   </div>
 
-  <AccessibilityDemo />
-
   <div class="organization-rules">
     <div>
       <h3>
@@ -68,19 +65,24 @@
           size={23}
           stroke-width={1.6}
           aria-hidden="true"
-        />自治体独自の文章ルールも登録
+        />自治体独自のルールで原稿をチェック
       </h3>
       <p>
-        表記の統一や、手続き案内で確認したい観点を登録。記事ごとにAIが校閲し、該当箇所・理由・修正案を示します。
+        庁内の表記基準や、手続きの案内に必ず載せたい項目を自治体ごとに登録します。独自ルールによる指摘は、JISの達成基準と区別して表示します。
       </p>
+      <p class="availability">提供予定</p>
     </div>
     <div class="rule-example">
-      <p>登録する確認ルールの例</p>
-      <ul>
-        <li>対象者・申請期限・必要書類が書かれているか</li>
-        <li>金額や日付、対象条件に食い違いがないか</li>
-        <li>住民に伝わりやすい表現になっているか</li>
-      </ul>
+      <dl>
+        <dt>表記・禁止語のチェック</dt>
+        <dd>
+          「子ども」に統一する自治体では、原稿中の「子供」を見つけ、推奨表記を示します。
+        </dd>
+        <dt>案内の書き漏れをAIで確認</dt>
+        <dd>
+          「助成金の記事には対象者と申請期限を明記する」と登録すると、該当記事で記載が見当たらない項目を職員に知らせます。
+        </dd>
+      </dl>
     </div>
   </div>
 </div>
@@ -210,17 +212,24 @@
     border-radius: 10px;
     background: #fff;
   }
-  .rule-example p {
-    margin: 0;
-    color: #48627d;
-    font-size: 12px;
+  .organization-rules .availability {
+    font-size: 13px;
     font-weight: 700;
   }
-  ul {
-    padding-left: 20px;
-    margin: 12px 0 0;
+  .rule-example dl {
+    margin: 0;
+  }
+  .rule-example dt {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .rule-example dd {
+    margin: 4px 0 0;
     font-size: 14px;
-    line-height: 2;
+    line-height: 1.8;
+  }
+  .rule-example dd + dt {
+    margin-top: 16px;
   }
   @media (max-width: 1100px) {
     .workflow-overview {
