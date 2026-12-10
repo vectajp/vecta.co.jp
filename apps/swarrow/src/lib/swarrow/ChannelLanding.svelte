@@ -284,6 +284,14 @@
     text-align: end;
     text-wrap: balance;
   }
+  @media (min-width: 861px) {
+    .cms .device-link {
+      margin-block-start: clamp(32px, 4vw, 64px);
+    }
+    .cms .hero-media figcaption {
+      margin-block-start: 0;
+    }
+  }
   .screen-link {
     display: block;
     border: 1px solid #c7d3df;

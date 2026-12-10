@@ -32,4 +32,9 @@
     outline: 3px solid var(--sc-blue);
     outline-offset: 3px;
   }
+  @media (min-width: 861px) {
+    .accessibility-badge {
+      margin-block-start: -20.5cqi;
+    }
+  }
 </style>
