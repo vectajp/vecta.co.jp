@@ -56,8 +56,8 @@
   const requirements = [
     {
       title: "秘密情報・実行権限の管理",
-      capability: "Google Secret Managerとサービスアカウントを利用",
-      note: "管理APIとCMSの実行環境からSecret Managerを参照します。秘密情報へのアクセスはIAMで管理します。",
+      capability: "シークレット管理機能とアクセス権限の制御",
+      note: "実行環境からシークレット管理機能を参照します。アクセス権限を設定し、秘密情報を参照できる範囲を管理します。",
     },
     {
       title: "多要素認証・接続元制限",
@@ -72,7 +72,7 @@
     {
       title: "SQLインジェクションへの対策",
       capability: "CMSのDB処理でSQL文と入力値を分離",
-      note: "検索条件などの入力値はSQL文へ直接連結せず、パラメータとして渡します。SQLAlchemyのクエリ生成と値のバインドを利用します。",
+      note: "検索条件などの入力値はSQL文へ直接連結せず、パラメータとして渡します。",
     },
     {
       title: "XSS・不正スクリプトへの対策",
@@ -200,14 +200,14 @@
       <h2 id="boundaries-title">クラウド基盤と具体的なセキュリティ対策</h2>
       <figure class="architecture-diagram">
         <a
-          href="/security/security-controls-20261208-v2.webp"
+          href="/security/security-controls-20261210.webp"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="クラウド構成図を拡大して見る"
+          aria-label="セキュリティ対策の図を拡大して見る"
         >
           <img
-            src="/security/security-controls-20261208-v2.webp"
-            alt="Swarrowのセキュリティ構成。設定に応じた多要素認証・IP制限、Google Secret ManagerとIAM、APIでの組織・サイト・役割の権限確認、公開情報と申込情報の分離、Cloud Monitoringによる死活・エラーログ・証明書期限の監視とメール通知、業務DBの日次7世代バックアップと復旧ログ7日。Google Cloud・AWS・Azureを機能に応じて利用。"
+            src="/security/security-controls-20261210.webp"
+            alt="Swarrowのセキュリティ対策。設定に応じた多要素認証・IP制限、秘密情報とアクセス権限の管理、APIでの組織・サイト・役割の確認、公開情報と申込情報の分離、稼働・エラーログ・証明書期限の監視と通知、業務DBの日次7世代バックアップと復旧ログ7日。利用するクラウド基盤はGoogle Cloud・AWS・Azure。"
             width="1536"
             height="1024"
             loading="lazy"
@@ -216,7 +216,7 @@
         </a>
         <figcaption>
           認証、APIでの権限確認、秘密情報の管理、公開情報の分離、監視・通知を組み合わせた多層防御です。Google
-          Cloud・AWS・Azureは機能に応じて利用しています。CMSの多要素認証の必須化やIP制限は設定に応じて適用します。図を選ぶと拡大できます。
+          Cloud・AWS・Azureの基盤を利用しています。CMSの多要素認証の必須化やIP制限は設定に応じて適用します。図を選ぶと拡大できます。
         </figcaption>
       </figure>
       <div class="boundary-layout">
@@ -229,15 +229,13 @@
         <article class="boundary-copy">
           <h3>秘密情報を専用サービスで管理</h3>
           <p>
-            管理APIとCMSではGoogle Secret
-            Managerを利用し、実行時に必要な秘密情報を参照します。IAMとサービスアカウントでアクセスを管理します。
+            シークレット管理機能を利用し、実行時に必要な秘密情報を参照します。アクセス権限を設定し、参照できる範囲を管理します。
           </p>
         </article>
         <article class="boundary-copy">
           <h3>稼働と異常を継続して監視</h3>
           <p>
-            Cloud
-            MonitoringでAPI・電話・管理画面・CMS配信元の死活を監視します。CMSでは応答内容と証明書期限も確認し、対象サービスのエラーログと合わせて異常時にメール通知する設定です。
+            各サービスの稼働状況を継続して監視します。CMSでは応答内容と証明書期限も確認し、対象サービスのエラーログと合わせて異常時にメール通知する設定です。
           </p>
         </article>
       </div>
