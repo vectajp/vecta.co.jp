@@ -4,8 +4,8 @@
   aria-label="アクセシビリティ対応の自動チェックとAI修正支援を見る"
 >
   <img
-    src="/cms/accessibility-ai-badge.webp"
-    alt="総務省ガイドラインのアクセシビリティ対応支援AI内蔵。自動チェック・修正支援"
+    src="/cms/accessibility-ai-badge-v2.webp"
+    alt="総務省ガイドラインに沿ったアクセシビリティ対応支援AI内蔵。自動チェック・修正支援"
     width="640"
     height="640"
   >
