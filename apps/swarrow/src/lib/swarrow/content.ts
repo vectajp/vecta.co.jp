@@ -49,9 +49,9 @@ export const products: readonly Product[] = [
     name: "SwarrowSite",
     category: "自治体ホームページCMS",
     benefit:
-      "部品の配置やサイズを調整し、ホームページを柔軟に構成できます。原稿の承認・公開とAI窓口への反映も管理します。",
+      "ホームページの編集・承認・公開をまとめて管理。自動チェックとAI修正支援でAA準拠をサポートし、公開した情報はAI窓口にも反映できます。",
     metaDescription:
-      "自治体ホームページCMS「SwarrowSite」。部品の配置やサイズを調整し、ホームページを柔軟に構成。部署や職員ごとの権限、原稿の承認・公開、画像・PDFの管理、AI窓口への情報反映を支援します。",
+      "自治体ホームページCMS「SwarrowSite」。柔軟なページ編集、原稿の承認・公開、AI窓口との連携に対応。公開前の自動チェックとAI修正支援で、JIS X 8341-3:2016 AA準拠に向けたサイト運用をサポートします。",
     useCases: ["ホームページ編集", "原稿管理", "承認・公開", "AI窓口との連携"],
     href: "/cms",
     backgroundIcon: "/swarrow/icon.png",

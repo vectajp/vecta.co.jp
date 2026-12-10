@@ -29,6 +29,23 @@
       icon: ClipboardCheck,
     },
   ];
+  const accessibilitySteps = [
+    {
+      title: "公開前に自動チェック",
+      body: "見出し・画像の説明・表・リンクなどをチェックし、問題箇所を見つけます。",
+      icon: ClipboardCheck,
+    },
+    {
+      title: "AIが改善案を提案",
+      body: "画像や文章の内容も確認し、指摘の理由と修正案をわかりやすく提示します。",
+      icon: Sparkles,
+    },
+    {
+      title: "修正して承認・公開",
+      body: "提案を確認して下書きを修正。作成者と承認者が内容を確認して公開します。",
+      icon: FileText,
+    },
+  ];
 </script>
 
 <section class="detail-section" aria-labelledby="site-builder-title">
@@ -155,6 +172,40 @@
           <h3>{step.title}</h3>
           <p>{step.body}</p>
           {#if index < steps.length - 1}
+            <ArrowRight
+              class="flow-arrow"
+              size={26}
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
+          {/if}
+        </li>
+      {/each}
+    </ol>
+  </div>
+</section>
+
+<section
+  class="detail-section assistant accessibility"
+  aria-labelledby="site-accessibility-title"
+>
+  <div class="container">
+    <h2 id="site-accessibility-title">
+      自動チェックとAI修正支援でAA準拠をサポート
+    </h2>
+    <p class="lead">
+      JIS X
+      8341-3:2016の適合レベルAA準拠に向けて、公開前のチェックから改善まで支援。問題箇所・理由・修正案を確認でき、職員の確認と差し戻しの負担を減らします。
+    </p>
+    <ol class="assistant-flow">
+      {#each accessibilitySteps as step, index (step.title)}
+        <li>
+          <span class="step-icon"
+            ><step.icon size={34} stroke-width={1.5} aria-hidden="true" /></span
+          >
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+          {#if index < accessibilitySteps.length - 1}
             <ArrowRight
               class="flow-arrow"
               size={26}
@@ -330,6 +381,9 @@
     background: #4072cf;
   }
   .management {
+    background: var(--sc-bg-light);
+  }
+  .accessibility {
     background: var(--sc-bg-light);
   }
   .management h2 {
