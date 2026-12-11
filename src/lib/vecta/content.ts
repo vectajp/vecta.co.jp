@@ -33,6 +33,8 @@ export const site: SiteContent = {
 
 export const navItems: NavItem[] = [
   { href: 'https://swarrow.com/chat', label: 'SwarrowChat' },
+  { href: 'https://swarrow.com/cms', label: 'SwarrowSite' },
+  { href: 'https://swarrow.com/line', label: 'SwarrowPost' },
   { href: 'https://swarrow.com/call', label: 'SwarrowCall' },
   { href: '/article/', label: 'ニュース' },
   { href: '/company/', label: '会社情報' },

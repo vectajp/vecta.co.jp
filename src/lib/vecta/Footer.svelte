@@ -30,6 +30,9 @@
             </li>
           {/each}
           <li>
+            <a href={siteHref('https://swarrow.com/security/')}>セキュリティ</a>
+          </li>
+          <li>
             <a href="/privacy/">プライバシーについて</a>
           </li>
         </ul>

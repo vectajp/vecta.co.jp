@@ -8,9 +8,11 @@ describe('vecta site content', () => {
     expect(site.description).toContain('公共性')
   })
 
-  test('links the two services, news and company information', () => {
+  test('links the four Swarrow services, news and company information', () => {
     expect(navItems).toEqual([
       { href: 'https://swarrow.com/chat', label: 'SwarrowChat' },
+      { href: 'https://swarrow.com/cms', label: 'SwarrowSite' },
+      { href: 'https://swarrow.com/line', label: 'SwarrowPost' },
       { href: 'https://swarrow.com/call', label: 'SwarrowCall' },
       { href: '/article/', label: 'ニュース' },
       { href: '/company/', label: '会社情報' },
