@@ -45,7 +45,7 @@
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: clamp(14px, 2vw, 28px);
   }
   .site-nav a {
     font-size: 14px;
@@ -71,6 +71,14 @@
     .site-nav a {
       font-size: 12px;
       padding: 8px 0;
+    }
+  }
+  @media (max-width: 540px) {
+    .site-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 8px;
+      text-align: center;
     }
   }
 </style>
