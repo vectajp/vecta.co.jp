@@ -166,6 +166,12 @@
     background: #fff;
     color: var(--sc-navy);
   }
+  .cms {
+    --cms-gutter: clamp(1.25rem, 5vw, 6rem);
+    --cms-content-width: min(70rem, calc(100% - var(--cms-gutter) * 2));
+    --cms-copy-width: 48rem;
+    --cms-section-space: clamp(2.75rem, 6.5vw, 6rem);
+  }
   .container {
     width: min(1360px, calc(100% - 96px));
     margin-inline: auto;
@@ -336,19 +342,21 @@
   }
   .cms article {
     display: flex;
+    flex-direction: column;
     gap: 16px;
     align-items: start;
   }
   .cms .feature-image {
-    width: 100px;
-    flex: 0 0 100px;
+    width: 84px;
+    flex: 0 0 auto;
     margin: 0;
   }
   .cms h3 {
     font-size: 23px;
   }
   .cms .feature-grid {
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
   }
   .cms .feature-copy p {
     font-size: 16px;
@@ -523,6 +531,7 @@
     article,
     .cms article {
       display: flex;
+      flex-direction: row;
       text-align: left;
       align-items: start;
       gap: 16px;
@@ -571,5 +580,20 @@
       font-size: 17px;
       margin-top: 28px;
     }
+  }
+  .cms .features > .container,
+  .cms .workflow {
+    width: var(--cms-content-width);
+  }
+  .cms .features,
+  .cms .workflow {
+    padding-block: var(--cms-section-space);
+  }
+  .cms .workflow-lead {
+    max-width: var(--cms-copy-width);
+    margin: 24px 0 0;
+  }
+  .cms .stages {
+    margin-inline: 0;
   }
 </style>

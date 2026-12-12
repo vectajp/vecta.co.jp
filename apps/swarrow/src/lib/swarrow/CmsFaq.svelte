@@ -46,10 +46,10 @@
   .cms-faq {
     color: var(--sc-navy);
     background: var(--sc-bg-light);
-    padding-block: 56px 64px;
+    padding-block: var(--cms-section-space);
   }
   .container {
-    width: min(1360px, calc(100% - 96px));
+    width: var(--cms-content-width);
     margin-inline: auto;
   }
   h2 {
@@ -62,7 +62,7 @@
     letter-spacing: -0.025em;
   }
   .questions {
-    max-width: 1080px;
+    max-width: var(--cms-copy-width);
     margin: 32px auto 0;
   }
   details {
@@ -94,19 +94,13 @@
     outline-offset: 3px;
   }
   p {
-    max-width: 980px;
+    max-width: 100%;
     margin: 0;
     padding: 0 4px 24px;
     font-size: 17px;
     line-height: 1.9;
   }
   @media (max-width: 860px) {
-    .cms-faq {
-      padding-block: 36px 42px;
-    }
-    .container {
-      width: calc(100% - 40px);
-    }
     h2 {
       font-size: clamp(24px, 6.1vw, 34px);
       border-width: 5px;

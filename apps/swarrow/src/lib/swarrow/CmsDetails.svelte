@@ -148,55 +148,61 @@
       写真のトリミング・回転、文字入れ、強調枠の追加に対応。AIでお知らせ画像を作成し、内容を確認・調整して記事に使えます。
     </p>
     <div class="image-examples">
-      <figure>
-        <a
-          href="/cms/image-notice-example.webp"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="AIで作成・加工した日本語のお知らせ画像を拡大して見る"
-        >
-          <img
-            src="/cms/image-notice-example.webp"
-            alt="親子でほっと 子育て相談会。日時を赤枠で囲み、参加無料・予約不要の文字を追加した作例"
-            width="511"
-            height="287"
-            loading="lazy"
+      <div class="image-example">
+        <figure>
+          <a
+            href="/cms/image-editor-screen.webp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="CMSの画像編集画面を拡大して見る"
           >
-        </a>
-        <figcaption>AIで作成し、文字と赤枠を追加したお知らせ画像</figcaption>
-      </figure>
-      <figure>
-        <a
-          href="/cms/image-editor-screen.webp"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="CMSの画像編集画面を拡大して見る"
-        >
-          <img
-            src="/cms/image-editor-screen.webp"
-            alt="お知らせ画像を見ながら回転・切り抜き・保存サイズ・文字・強調枠を調整するSwarrowSiteの実画面"
-            width="1470"
-            height="801"
-            loading="lazy"
+            <img
+              src="/cms/image-editor-screen.webp"
+              alt="お知らせ画像を見ながら回転・切り抜き・保存サイズ・文字・強調枠を調整するSwarrowSiteの実画面"
+              width="1470"
+              height="801"
+              loading="lazy"
+            >
+          </a>
+          <figcaption>画像編集の実画面</figcaption>
+        </figure>
+        <dl class="image-feature">
+          <div>
+            <dt>トリミング・回転・文字入れ</dt>
+            <dd>
+              写真の切り抜きやサイズ調整、文字・強調枠の追加に対応します。元画像を残して加工版を保存できます。
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="image-example">
+        <figure>
+          <a
+            href="/cms/image-notice-example.webp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="AIで作成・加工した日本語のお知らせ画像を拡大して見る"
           >
-        </a>
-        <figcaption>画像編集の実画面</figcaption>
-      </figure>
+            <img
+              src="/cms/image-notice-example.webp"
+              alt="親子でほっと 子育て相談会。日時を赤枠で囲み、参加無料・予約不要の文字を追加した作例"
+              width="511"
+              height="287"
+              loading="lazy"
+            >
+          </a>
+          <figcaption>AIで作成し、文字と赤枠を追加したお知らせ画像</figcaption>
+        </figure>
+        <dl class="image-feature">
+          <div>
+            <dt>AIで画像を作成・加工</dt>
+            <dd>
+              依頼文から画像を作成したり、既存画像を加工したりできます。文字・枠の配置案は、確認して反映した後も位置や大きさを調整できます。
+            </dd>
+          </div>
+        </dl>
+      </div>
     </div>
-    <dl class="image-features">
-      <div>
-        <dt>トリミング・回転・文字入れ</dt>
-        <dd>
-          写真の切り抜きやサイズ調整、文字・強調枠の追加に対応します。元画像を残して加工版を保存できます。
-        </dd>
-      </div>
-      <div>
-        <dt>AIで画像を作成・加工</dt>
-        <dd>
-          依頼文から画像を作成したり、既存画像を加工したりできます。文字・枠の配置案は、確認して反映した後も位置や大きさを調整できます。
-        </dd>
-      </div>
-    </dl>
   </div>
 </section>
 
@@ -261,11 +267,11 @@
 
 <style>
   .container {
-    width: min(1360px, calc(100% - 96px));
+    width: var(--cms-content-width);
     margin-inline: auto;
   }
   .detail-section {
-    padding-block: 64px;
+    padding-block: var(--cms-section-space);
     color: var(--sc-navy);
   }
   h2 {
@@ -284,14 +290,15 @@
   }
   .detail-grid {
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: 64px;
+    gap: clamp(2rem, 4vw, 4rem);
   }
   .builder {
     margin-top: 38px;
   }
   .lead {
+    max-width: var(--cms-copy-width);
     font-size: 19px;
     line-height: 1.9;
   }
@@ -299,9 +306,7 @@
     margin-top: 24px;
   }
   dl > div {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 22px;
+    display: block;
     padding-block: 20px;
     border-bottom: 1px solid #d7e2ee;
   }
@@ -312,7 +317,7 @@
     line-height: 1.7;
   }
   dd {
-    margin: 0;
+    margin: 6px 0 0;
     font-size: 16px;
     line-height: 1.9;
   }
@@ -470,7 +475,6 @@
     height: auto;
   }
   .image-editing .lead {
-    max-width: 1050px;
     margin-top: 24px;
   }
   .image-editing h2 {
@@ -478,16 +482,21 @@
   }
   .image-examples {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 36px;
-    margin-top: 32px;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .image-example {
+    min-width: 0;
   }
   .image-examples figure {
     min-width: 0;
   }
   .image-examples a {
-    display: block;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid #c7d3df;
     border-radius: 8px;
@@ -496,23 +505,21 @@
   .image-examples img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
   }
-  .image-features {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px;
-    margin-top: 28px;
+  .image-feature {
+    margin-top: 20px;
   }
-  .image-features > div {
-    display: block;
+  .image-feature > div {
+    padding-block: 12px 0;
+    border: 0;
   }
-  .image-features dd {
+  .image-feature dd {
     margin-top: 8px;
   }
   .assistant .lead {
-    max-width: 1000px;
-    margin: 24px 0 0 29px;
+    margin: 24px 0 0;
   }
   .assistant-flow {
     display: grid;
@@ -577,13 +584,12 @@
       width: 17px;
     }
   }
+  @media (max-width: 960px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
   @media (max-width: 860px) {
-    .container {
-      width: calc(100% - 40px);
-    }
-    .detail-section {
-      padding-block: 38px;
-    }
     h2,
     .management h2 {
       font-size: clamp(24px, 6.1vw, 34px);
@@ -619,18 +625,12 @@
     .management-screen {
       margin-top: 0;
     }
-    .image-examples,
-    .image-features {
+    .image-examples {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 36px;
     }
-    .image-examples figure:first-child {
-      width: min(100%, 511px);
-      margin-inline: auto;
-    }
-    .image-features {
-      gap: 0;
-      margin-top: 16px;
+    .image-feature {
+      margin-top: 12px;
     }
     .assistant .lead {
       margin: 18px 0 0;

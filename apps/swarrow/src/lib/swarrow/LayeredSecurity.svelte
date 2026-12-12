@@ -108,13 +108,13 @@
   .layered-security {
     --security-title-size: 1.375rem;
     --security-copy-size: 1rem;
-    padding-block: clamp(40px, 5vw, 72px);
+    padding-block: var(--cms-section-space, clamp(40px, 5vw, 72px));
     background: #f5f9fc;
     color: var(--sc-navy);
   }
   .container {
     box-sizing: border-box;
-    width: min(1224px, calc(100% - 48px));
+    width: var(--cms-content-width, min(1224px, calc(100% - 48px)));
     margin-inline: auto;
     padding: clamp(24px, 3vw, 36px);
     border: 1px solid #fff;
@@ -285,7 +285,7 @@
       --security-copy-size: 0.9375rem;
     }
     .container {
-      width: calc(100% - 32px);
+      width: var(--cms-content-width, calc(100% - 32px));
       padding: 24px 16px;
       border-radius: 20px;
     }
