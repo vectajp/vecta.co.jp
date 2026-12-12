@@ -8,53 +8,53 @@
       <li>
         <span class="step-number">01</span>
         <div>
-          <h3>書きながら確認</h3>
+          <h3>原稿をチェック</h3>
           <p>
-            本文の構造は編集中に確認。保存した原稿で、公開前のチェックを行います。
+            編集中の内容で公開前チェックを実行。画像説明や見出し・表・内部リンク等を確認します。
           </p>
         </div>
       </li>
       <li>
         <span class="step-number">02</span>
         <div>
-          <h3>理由と対応方法がわかる</h3>
+          <h3>指摘と該当箇所を確認</h3>
           <p>
-            該当箇所・対応方法・確認の根拠を表示。AI校閲では、文章の修正案も確認できます。
+            指摘一覧から編集欄へ移動。チェック項目の一覧で、理由や対応方法も確認できます。
           </p>
         </div>
       </li>
       <li>
         <span class="step-number">03</span>
         <div>
-          <h3>原稿を直して承認・公開</h3>
+          <h3>修正して再チェック</h3>
           <p>
-            指摘箇所へ移動し、内容を確認して修正。再チェックを経て、承認・公開します。
+            内容を修正して再チェック。職員が内容を確認し、承認・公開へ進みます。
           </p>
         </div>
       </li>
     </ol>
     <figure class="check-screen">
       <a
-        href="/cms/accessibility-check.webp"
+        href="/cms/check-catalog.webp"
         data-image-preview
-        aria-label="診断・公開前チェックの画面を拡大して見る"
+        aria-label="チェック項目の一覧を拡大して見る"
       >
         <img
-          src="/cms/accessibility-check.webp"
-          alt="要修正・要確認・改善提案を分け、見出しの指摘と対応方法・根拠・該当箇所への移動を表示する実画面"
-          width="1470"
-          height="835"
+          src="/cms/check-catalog.webp"
+          alt="自動チェック、職員による確認、AI文章チェックを分けて確認できるチェック項目の実画面"
+          width="1240"
+          height="970"
           loading="lazy"
         >
       </a>
-      <figcaption>診断・公開前チェックの画面例</figcaption>
+      <figcaption>チェック内容と確認方法の一覧</figcaption>
     </figure>
   </div>
 
   <div class="finding-levels">
     <p class="fix"><span>要修正</span>対応が必要な項目</p>
-    <p class="review"><span>要確認</span>職員の判断が必要な項目</p>
-    <p class="suggestion"><span>改善提案</span>より伝わりやすくする提案</p>
+    <p class="review"><span>確認事項</span>職員の確認が必要な項目</p>
+    <p class="suggestion"><span>AI文章チェック</span>登録ルールによる修正案</p>
   </div>
 
   <div class="organization-rules">
@@ -67,9 +67,9 @@
         />自治体独自のルールで原稿をチェック
       </h3>
       <p>
-        庁内の表記基準や、手続きの案内に必ず載せたい項目を自治体ごとに登録します。独自ルールによる指摘は、JISの達成基準と区別して表示します。
+        庁内の表記基準や、手続きの案内に必ず載せたい項目を自治体ごとに登録します。原稿ごとに実行し、該当箇所・理由・修正案を確認できます。独自ルールとJISの基準を分けて確認します。
       </p>
-      <p class="availability">提供予定</p>
+      <p class="availability">対象組織で試用中</p>
     </div>
     <div class="rule-example">
       <dl>
