@@ -121,8 +121,7 @@
     <figure class="management-screen">
       <a
         href="/cms/management.jpg"
-        target="_blank"
-        rel="noopener noreferrer"
+        data-image-preview
         aria-label="原稿一覧の画面を拡大して見る"
       >
         <img
@@ -152,8 +151,7 @@
         <figure>
           <a
             href="/cms/image-editor-screen.webp"
-            target="_blank"
-            rel="noopener noreferrer"
+            data-image-preview
             aria-label="CMSの画像編集画面を拡大して見る"
           >
             <img
@@ -179,8 +177,7 @@
         <figure>
           <a
             href="/cms/image-notice-example.webp"
-            target="_blank"
-            rel="noopener noreferrer"
+            data-image-preview
             aria-label="AIで作成・加工した日本語のお知らせ画像を拡大して見る"
           >
             <img
