@@ -5,6 +5,7 @@
   import ImageIcon from "@lucide/svelte/icons/image";
   import Sparkles from "@lucide/svelte/icons/sparkles";
   import AccessibilityExample from "./AccessibilityExample.svelte";
+  import CheckOverview from "./CheckOverview.svelte";
 
   const parts = [
     { name: "メイン表示", kind: "main" },
@@ -242,7 +243,7 @@
     <h2 id="site-accessibility-title">アクセシビリティをAIでチェック・改善</h2>
     <p class="lead">
       総務省「みんなの公共サイト運用ガイドライン（2024年版）」に沿って、JIS X
-      8341-3:2016の適合レベルAA準拠に向けた確認を支援します。公開前に、画像に説明があるか、見出しの順序が自然か、表の見出しやリンク名から内容が伝わるかを確認します。
+      8341-3:2016の適合レベルAA準拠に向けた確認を支援します。公開前に、画像説明の未入力、見出しの順序、表の列見出しの空欄、内部リンク等を確認します。内容や操作の適切さは職員が確認します。
     </p>
     <ul class="guideline-sources" aria-label="総務省の出典">
       <li>
@@ -258,6 +259,7 @@
         >
       </li>
     </ul>
+    <CheckOverview />
     <AccessibilityExample />
   </div>
 </section>

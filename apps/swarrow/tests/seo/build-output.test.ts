@@ -385,6 +385,7 @@ describe("crawlability baseline", () => {
       "https://swarrow.com/line",
       "https://swarrow.com/cms",
       "https://swarrow.com/security/",
+      "https://swarrow.com/cms/checks",
     ]);
   });
 
@@ -591,5 +592,21 @@ describe("LINE and CMS landing pages", () => {
       expect(page).toContain("JQA-IM2262");
       expect(page).not.toMatch(/SMS|Swarrow Chat|Swarrow Site/);
     }
+  });
+});
+
+describe("SwarrowSite check inventory", () => {
+  test("publishes an indexable reference linked from the product page", async () => {
+    const checks = await Bun.file("build/cms/checks.html").text();
+    expect(cmsHtml).toContain('href="/cms/checks"');
+    expect(checks).toContain(
+      '<link rel="canonical" href="https://swarrow.com/cms/checks"',
+    );
+    expect(countMatches(checks, /<h1\b/g)).toBe(1);
+    expect(checks).toContain("現在の自動チェック");
+    expect(checks).toContain("職員が確認する基準と方法");
+    expect(checks).toContain("任意のAI文章チェック");
+    expect(checks).toContain("画像説明の入力");
+    expect(checks).not.toMatch(/name="robots" content="[^"]*noindex/);
   });
 });
