@@ -75,8 +75,7 @@
         <a
           class="device-link"
           href={content.heroImage}
-          target="_blank"
-          rel="noopener noreferrer"
+          data-image-preview
           aria-label={`${inquiryProducts[product]}の画面イメージを拡大して見る`}
         >
           <img
@@ -128,8 +127,7 @@
         <a
           class="screen-link"
           href="/line/rich-menu.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
+          data-image-preview
           aria-label="リッチメニュー編集画面を拡大して見る"
         >
           <img

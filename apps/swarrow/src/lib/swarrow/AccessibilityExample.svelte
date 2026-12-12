@@ -36,8 +36,7 @@
     <figure class="check-screen">
       <a
         href="/cms/accessibility-check.webp"
-        target="_blank"
-        rel="noopener noreferrer"
+        data-image-preview
         aria-label="診断・公開前チェックの画面を拡大して見る"
       >
         <img
