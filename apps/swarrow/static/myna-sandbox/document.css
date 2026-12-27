@@ -1,0 +1,93 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color: #102846;
+  background: #fff;
+  font-family:
+    "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Yu Gothic", sans-serif;
+  line-height: 1.9;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+body {
+  margin: 0;
+}
+header,
+main,
+footer {
+  margin: auto;
+  max-width: 48rem;
+  padding: 0 1.4rem;
+}
+header {
+  display: flex;
+  align-items: center;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid #d5e0ef;
+  gap: 0.55rem;
+}
+header img {
+  display: block;
+  width: 2rem;
+  height: auto;
+}
+header strong {
+  font-size: 1.18rem;
+}
+header span {
+  margin-left: auto;
+  font-size: 0.83rem;
+  color: #435b75;
+}
+main {
+  padding-block: 2.75rem;
+}
+small {
+  color: #31567f;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(1.48rem, 4.6vw, 2rem);
+  letter-spacing: 0.01em;
+  margin: 0.45rem 0 1.15rem;
+  line-height: 1.45;
+}
+h2 {
+  font-size: 1.14rem;
+  margin: 2rem 0 0.5rem;
+  line-height: 1.65;
+}
+p {
+  margin: 0.5rem 0 0.8rem;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  border-top: 1px solid #d5e0ef;
+  padding-block: 1.5rem 2.5rem;
+  font-size: 0.91rem;
+}
+a {
+  color: #164f94;
+  text-underline-offset: 0.22em;
+}
+@media print {
+  header,
+  footer,
+  main {
+    padding-block: 0.6rem;
+  }
+  h2 {
+    margin: 1rem 0 0.2rem;
+  }
+  html {
+    font-size: 10.5pt;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
