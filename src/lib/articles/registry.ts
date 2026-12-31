@@ -7,8 +7,11 @@ const productArticleComponents: Record<
 > = {
   'swarrowchat-search-202701': () =>
     import('./posts/SwarrowChatSearch202701.svelte'),
+  'swarrowreserve-202612': () => import('./posts/SwarrowReserve202612.svelte'),
   'swarrowreserve-rooms-202612': () =>
     import('./posts/SwarrowReserveRooms202612.svelte'),
+  'swarrowchat-pdf-analysis-202612': () =>
+    import('./posts/SwarrowChatPdfAnalysis202612.svelte'),
   'swarrowchat-pdf-zoom-202612': () =>
     import('./posts/SwarrowChatPdfZoom202612.svelte'),
   'gdx-ppp-lab-202612': () => import('./posts/GdxPppLab202612.svelte'),

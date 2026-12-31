@@ -27,6 +27,20 @@ export const productNews = (
       products: ['chat'],
     },
     {
+      slug: 'swarrowreserve-202612',
+      image: '/article/swarrowreserve-202612.png',
+      imageAlt:
+        '公共施設予約システム「SwarrowReserve」。施設の空き時間を確認し、利用を申し込み、予約の確定を確認する流れ',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-30',
+      category: '開発レポート',
+      title: '公共施設予約システム「SwarrowReserve」を開発しました',
+      description:
+        '住民はカレンダーで空き時間を選び、そのまま利用を申し込めます。職員は施設の運用に合わせて、申込時に予約を確定するか、内容を審査するかを設定できます。',
+      products: ['chat'],
+    },
+    {
       slug: 'swarrowreserve-rooms-202612',
       image: '/article/swarrowreserve-rooms-202612.png',
       imageAlt:
@@ -38,6 +52,21 @@ export const productNews = (
       title: 'SwarrowReserveで部屋ごとに予約条件を設定できるようにしました',
       description:
         '開館時間や料金は施設全体で設定し、会議室やホールごとに異なる条件だけを変更できます。SwarrowChatで空き時間を探して申し込む流れも紹介します。',
+      products: ['chat'],
+    },
+    {
+      slug: 'swarrowchat-pdf-analysis-202612',
+      image: '/article/swarrowchat-pdf-analysis-202612.png',
+      imageAlt:
+        'PDF解析の負荷試験。3自治体の181ページを繰り返して延べ1万ページを処理。起動・準備に4分02秒、解析に9分59秒、合計14分01秒',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-28',
+      category: '技術開発',
+      title:
+        'SwarrowChatのPDF解析を高速化し、延べ1万ページを約14分で処理しました',
+      description:
+        '自治体のPDFに含まれる本文や表、紙をスキャンした画像を読み取る処理を改良しました。3自治体の181ページを繰り返し使った社内の負荷試験で、起動から解析完了までの時間を測定しました。',
       products: ['chat'],
     },
     {
