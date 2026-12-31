@@ -2,6 +2,7 @@ export const newsCategories = [
   '導入・採択',
   'メディア掲載',
   '機能アップデート',
+  '技術開発',
   '開発レポート',
   'コラム',
   'お知らせ',
@@ -11,6 +12,89 @@ export type NewsCategory = (typeof newsCategories)[number]
 
 export const productNews = (
   [
+    {
+      slug: 'swarrowchat-search-202701',
+      image: '/article/swarrowchat-search-202701.png',
+      imageAlt:
+        '改善幅が最大の自治体では根拠資料が上位5件に入った割合が64％から87％に向上。別の容量試験で検索用ベクトルの保存容量を約97.6％削減',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2027-01-01',
+      category: '技術開発',
+      title: 'SwarrowChatの検索基盤を自社開発しました',
+      description:
+        '社内検証では、回答の根拠が検索上位5件に入る割合が5自治体すべてで向上しました。改善幅は最大23ポイントです。検索用ベクトルの保存容量も約97.6％削減しました。',
+      products: ['chat'],
+    },
+    {
+      slug: 'swarrowreserve-rooms-202612',
+      image: '/article/swarrowreserve-rooms-202612.png',
+      imageAlt:
+        '予約枠の設定例。同じ施設にある会議室は30分単位、ホールは60分単位で予約を受け付ける',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-30',
+      category: '開発レポート',
+      title: 'SwarrowReserveで部屋ごとに予約条件を設定できるようにしました',
+      description:
+        '開館時間や料金は施設全体で設定し、会議室やホールごとに異なる条件だけを変更できます。SwarrowChatで空き時間を探して申し込む流れも紹介します。',
+      products: ['chat'],
+    },
+    {
+      slug: 'swarrowchat-pdf-zoom-202612',
+      image: '/article/swarrowchat-pdf-zoom-202612.png',
+      imageAlt: 'PDFの表で強調した行と、その行を含む範囲を拡大した図',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-25',
+      category: '開発レポート',
+      title: 'SwarrowChatでPDFの引用箇所を拡大表示できるようにしました',
+      description:
+        '回答の根拠となった箇所をPDFの原本上で強調し、拡大しても見失わないようにしました。料金表の注記や申請条件を前後の記載と一緒に確認できます。',
+      products: ['chat'],
+    },
+    {
+      slug: 'gdx-ppp-lab-202612',
+      image: '/article/gdx-ppp-lab-202612.png',
+      imageAlt:
+        '2026年12月16日開催の官民連携ラボ第2回。登壇者の株式会社Vecta代表取締役 宮川直也',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-16',
+      category: 'お知らせ',
+      title: '自治体DX推進協議会の「官民連携ラボ」に代表の宮川が登壇しました',
+      description:
+        '都城市のAI相談窓口を題材に、市の課題をどう捉え、提案から運用開始に至ったかを紹介しました。主催者のページでアーカイブ視聴の案内をご覧いただけます。',
+      products: ['chat'],
+    },
+    {
+      slug: 'miyakonojo-gdx-interview-202612',
+      image: '/assets/municipal-ai-window-editorial.webp',
+      imageAlt: 'スマートフォンから自治体のAI相談窓口を利用する様子',
+      imageWidth: 1672,
+      imageHeight: 941,
+      date: '2026-12-06',
+      category: 'メディア掲載',
+      title:
+        '都城市とVectaの対談記事が自治体DX推進協議会のサイトに掲載されました',
+      description:
+        '都城市デジタル統括課の佐藤泰格氏と当社代表の宮川が、AI相談窓口の立ち上げや、市の電子申請ページまで案内するための工夫を語りました。',
+      products: ['chat'],
+    },
+    {
+      slug: 'swarrowchat-pdf-pages-202611',
+      image: '/assets/concept-knowledge-poster.webp',
+      imageAlt:
+        '文書やデータベースなど、情報を蓄積し検索するための資料を表したイラスト',
+      imageWidth: 960,
+      imageHeight: 540,
+      date: '2026-11-30',
+      category: '開発レポート',
+      title: 'SwarrowChatでPDFの複数ページにまたがる情報の検索を改善しました',
+      description:
+        '手続きの概要と必要書類が別のページにある場合にも、質問に関係する記載を探せるよう、PDFのページごとに引用候補を選ぶ処理を見直しました。',
+      products: ['chat'],
+    },
     {
       slug: 'miyakonojo-ai-window-launch-202610',
       image: '/assets/municipal-ai-window-editorial.webp',

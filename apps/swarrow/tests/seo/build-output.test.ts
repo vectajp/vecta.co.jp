@@ -4,6 +4,8 @@
 import { beforeAll, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import {
+  chatNews,
+  news,
   productJsonLd,
   products,
   site,
@@ -170,7 +172,7 @@ describe("SwarrowChat page", () => {
     expect(chatHtml).toContain("SwarrowChat");
     expect(chatHtml).toContain("自治体ホームページ AIチャットボット");
     expect(chatHtml).toContain("/swarrow-chat/sample-chat-balanced.webp");
-    expect(chatHtml).toContain(
+    expect(chatNews.map((item) => item.href)).toContain(
       "https://www.vecta.co.jp/article/miyakonojo-ai-window-nhk/",
     );
     expect(chatHtml).not.toContain(
@@ -517,12 +519,17 @@ describe("service inquiries", () => {
 
 describe("news", () => {
   test("shows three recent items and keeps the full archive reachable", () => {
-    for (const page of [html, chatHtml]) {
+    for (const [page, items] of [
+      [html, news],
+      [chatHtml, chatNews],
+    ] as const) {
       const section =
         page.match(/<section id="news"[\s\S]*?<\/section>/)?.[0] ?? "";
       expect(countMatches(section, /<li\b/g)).toBe(3);
       expect(section).toContain('href="https://www.vecta.co.jp/article/"');
-      expect(section).not.toContain("2026.08.03");
+      for (const item of items.slice(0, 3)) {
+        expect(section).toContain(`href="${item.href}"`);
+      }
     }
   });
 });

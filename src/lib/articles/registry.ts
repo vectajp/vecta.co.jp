@@ -5,6 +5,17 @@ const productArticleComponents: Record<
   (typeof productNews)[number]['slug'],
   ArticleComponentLoader
 > = {
+  'swarrowchat-search-202701': () =>
+    import('./posts/SwarrowChatSearch202701.svelte'),
+  'swarrowreserve-rooms-202612': () =>
+    import('./posts/SwarrowReserveRooms202612.svelte'),
+  'swarrowchat-pdf-zoom-202612': () =>
+    import('./posts/SwarrowChatPdfZoom202612.svelte'),
+  'gdx-ppp-lab-202612': () => import('./posts/GdxPppLab202612.svelte'),
+  'miyakonojo-gdx-interview-202612': () =>
+    import('./posts/MiyakonojoGdxInterview202612.svelte'),
+  'swarrowchat-pdf-pages-202611': () =>
+    import('./posts/SwarrowChatPdfPages202611.svelte'),
   'miyakonojo-ai-window-launch-202610': () =>
     import('./posts/MiyakonojoAiWindowLaunch202610.svelte'),
   'swarrowchat-usage-report-202607': () =>
