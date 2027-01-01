@@ -27,6 +27,20 @@ export const productNews = (
       products: ['chat'],
     },
     {
+      slug: 'swarrow-assistant-202612',
+      image: '/article/swarrow-assistant-202612.png',
+      imageAlt:
+        'Swarrowの内蔵AIで、職員が依頼した変更を会話で調整し、変更前と変更後を確認して承認する流れ',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-31',
+      category: '機能アップデート',
+      title: 'Swarrowの内蔵AIが画面をまたぐ依頼と修正に対応しました',
+      description:
+        '管理画面を移動しても依頼内容を引き継ぎます。記事の下書きやチャットの参照資料を会話で調整し、変更前後の違いを確認してから承認できます。',
+      products: ['chat'],
+    },
+    {
       slug: 'swarrowreserve-202612',
       image: '/article/swarrowreserve-202612.png',
       imageAlt:

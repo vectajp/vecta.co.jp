@@ -1,6 +1,6 @@
 <script lang="ts">
   import { newsCategories } from '@vecta/site-content/news'
-  import { articles } from '$lib/articles/registry'
+  import { newsFeed } from '$lib/articles/feed'
   import ArticleCard from '$lib/vecta/ArticleCard.svelte'
   import { site } from '$lib/vecta/content'
   import Footer from '$lib/vecta/Footer.svelte'
@@ -25,21 +25,23 @@
       { name: 'ニュース', path: '/article/' },
     ]),
   ]
-  const categories = newsCategories.filter((category) =>
-    articles.some((article) => article.category === category),
+  const categories = $derived(
+    newsCategories.filter((category) =>
+      $newsFeed.some((article) => article.category === category),
+    ),
   )
   const yearOf = (date: Date) =>
     new Intl.DateTimeFormat('en', {
       year: 'numeric',
       timeZone: 'Asia/Tokyo',
     }).format(date)
-  const years = [
-    ...new Set(articles.map((article) => yearOf(article.publishedAt))),
-  ]
+  const years = $derived([
+    ...new Set($newsFeed.map((article) => yearOf(article.publishedAt))),
+  ])
   let selectedCategory = $state('すべて')
   let selectedYear = $state('すべて')
   const filteredArticles = $derived(
-    articles.filter(
+    $newsFeed.filter(
       (article) =>
         (selectedCategory === 'すべて' ||
           article.category === selectedCategory) &&
@@ -108,7 +110,7 @@
       <p class="article-count" aria-live="polite">
         {filteredArticles.length}件
       </p>
-      <div class="article-grid">
+      <div class="article-grid" data-sveltekit-reload>
         {#each filteredArticles as article (article.slug)}
           <ArticleCard {article} />
         {/each}

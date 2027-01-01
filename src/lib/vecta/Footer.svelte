@@ -26,7 +26,11 @@
         <ul>
           {#each navItems as item (item.href)}
             <li>
-              <a href={siteHref(item.href)}>{item.label}</a>
+              <a
+                href={siteHref(item.href)}
+                data-sveltekit-reload={item.href === '/article/' ? true : undefined}
+                >{item.label}</a
+              >
             </li>
           {/each}
           <li>

@@ -24,7 +24,7 @@
 <Header />
 
 <main>
-  <article class="article-page">
+  <article class="article-page" data-sveltekit-reload>
     <header class="article-hero">
       <div class="container">
         <a class="back-link" href="/article/">ニュース一覧へ</a>

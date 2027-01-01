@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { ArticleMeta } from '$lib/articles/types'
+  import type { NewsItem } from '$lib/articles/feed'
 
   type Props = {
-    article: ArticleMeta
+    article: NewsItem
   }
 
   let { article }: Props = $props()

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { featuredArticles } from '$lib/articles/registry'
+  import { newsFeed } from '$lib/articles/feed'
+  import { selectFeatured } from '$lib/articles/registry'
   import ContactForm from '$lib/vecta/ContactForm.svelte'
   import { conceptParagraphs, site } from '$lib/vecta/content'
   import Footer from '$lib/vecta/Footer.svelte'
@@ -18,7 +19,8 @@
     buildOrganizationJsonLd(),
     buildBreadcrumbJsonLd([{ name: 'ホーム', path: '/' }]),
   ]
-  const latest = featuredArticles[0]
+  const featuredArticles = $derived(selectFeatured($newsFeed))
+  const latest = $derived(featuredArticles[0])
   const dateLabel = (date: Date) =>
     new Intl.DateTimeFormat('ja-JP', {
       timeZone: 'Asia/Tokyo',
@@ -85,7 +87,11 @@
   </section>
   {#if latest}
     <div class="container latest">
-      <a href="/article/{latest.slug}/" class="news-strip">
+      <a
+        data-sveltekit-reload
+        href="/article/{latest.slug}/"
+        class="news-strip"
+      >
         <time datetime={latest.publishedAt.toISOString()}
           >{dateLabel(latest.publishedAt)}</time
         >
@@ -182,6 +188,7 @@
   </section>
   <section
     id="articles"
+    data-sveltekit-reload
     class="news-section container"
     aria-labelledby="news-title"
   >

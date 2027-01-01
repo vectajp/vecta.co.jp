@@ -7,6 +7,8 @@ const productArticleComponents: Record<
 > = {
   'swarrowchat-search-202701': () =>
     import('./posts/SwarrowChatSearch202701.svelte'),
+  'swarrow-assistant-202612': () =>
+    import('./posts/SwarrowAssistant202612.svelte'),
   'swarrowreserve-202612': () => import('./posts/SwarrowReserve202612.svelte'),
   'swarrowreserve-rooms-202612': () =>
     import('./posts/SwarrowReserveRooms202612.svelte'),
@@ -63,6 +65,20 @@ const allArticles: ArticleMeta[] = [
       component: productArticleComponents[news.slug],
     }),
   ),
+  {
+    slug: 'isms-202611',
+    category: 'お知らせ',
+    title: '株式会社VectaがISMS認証を取得しました',
+    description:
+      'AIを活用したサービスの開発および運用を対象に、情報セキュリティマネジメントシステム（ISMS）の認証を取得しました。',
+    publishedAt: new Date('2026-11-06T00:00:00+09:00'),
+    heroImage: '/article/isms-202611.png',
+    heroImageAlt:
+      '株式会社VectaのISMS認証取得。認証登録番号 JQA-IM2262、初回登録日 2026年11月6日',
+    heroImageWidth: 1200,
+    heroImageHeight: 630,
+    component: () => import('./posts/Isms202611.svelte'),
+  },
   {
     slug: 'what-is-vector-data',
     category: 'コラム',
@@ -127,9 +143,9 @@ export const articles = allArticles.sort(byNewest)
 export const articleSlugs = articles.map((article) => article.slug)
 
 // 動画由来のダイジェスト記事はホームページのトップ枠には出さず、/article/ 一覧のみに掲載する
-export const featuredArticles = articles
-  .filter((article) => !article.videoId)
-  .slice(0, 3)
+export const selectFeatured = <T extends { videoId?: string }>(items: T[]) =>
+  items.filter((article) => !article.videoId).slice(0, 3)
+export const featuredArticles = selectFeatured(articles)
 
 export const articleRedirects: Record<string, string> = {
   'homepage-launch': 'vecta-launch-story',
