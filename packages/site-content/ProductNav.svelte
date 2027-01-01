@@ -14,6 +14,8 @@
     current: string
   } = $props()
 
+  const menuRows =
+    1 + Math.max(...productGroups.map((group) => group.links.length))
   let container: HTMLDetailsElement
   let trigger: HTMLElement
   let byHover = false
@@ -85,7 +87,7 @@
         <path d="m3 6 5 5 5-5" />
       </svg>
     </summary>
-    <div class="menu">
+    <div class="menu" style:--rows={menuRows}>
       {#each productGroups as group (group.title)}
         <section class="product-group" aria-label={group.title}>
           <div class="section-title" aria-hidden="true">{group.title}</div>
@@ -95,8 +97,12 @@
               aria-current={current === item.href ? 'page' : undefined}
               onclick={close}
             >
-              <span>{item.label}</span>
-              <span class="usage">{item.usage}</span>
+              <span class="usage"
+                >{#each item.usage as phrase (phrase)}
+                  <span>{phrase}</span>
+                {/each}</span
+              >
+              <span class="name">{item.label}</span>
               <svg
                 viewBox="0 0 16 16"
                 width="16"
@@ -201,18 +207,26 @@
   .product-group + .product-group {
     border-left: 1px solid #dce5ef;
   }
+  @supports (grid-template-rows: subgrid) {
+    .product-group {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span var(--rows);
+    }
+  }
   .section-title {
     font-size: 14px;
     font-weight: 700;
     color: #365879;
-    padding: 4px 15px 10px;
+    padding: 4px 12px 10px;
   }
   .menu a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 2px 16px;
-    padding: 11px 15px;
+    align-content: start;
+    gap: 3px 10px;
+    padding: 11px 12px;
     font-size: 17px;
     border-radius: 9px;
   }
@@ -225,6 +239,12 @@
     color: #2366b5;
   }
   .usage {
+    white-space: normal;
+  }
+  .usage > span {
+    display: inline-block;
+  }
+  .name {
     color: #445a72;
     font-weight: 500;
     font-size: 13px;
@@ -235,7 +255,7 @@
     }
     .menu {
       right: 0;
-      width: min(632px, 88vw);
+      width: min(704px, 88vw);
     }
   }
   @media (max-width: 680px) {
@@ -251,6 +271,14 @@
       right: 14px;
       max-height: calc(100dvh - 76px);
       padding: 12px 0;
+    }
+  }
+  @media (min-width: 581px) and (max-width: 799px) {
+    .menu a {
+      font-size: 15px;
+    }
+    .product-group {
+      padding-inline: 8px;
     }
   }
   @media (max-width: 580px) {
@@ -269,7 +297,7 @@
       white-space: normal;
       overflow-wrap: anywhere;
     }
-    .usage {
+    .name {
       font-size: clamp(11px, 3vw, 13px);
     }
     .section-title {

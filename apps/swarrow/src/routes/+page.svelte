@@ -11,8 +11,8 @@
     siteName,
     siteOgImage,
   } from "$lib/swarrow/content";
-  import LayeredSecurity from "$lib/swarrow/LayeredSecurity.svelte";
   import { vectaHref } from "$lib/swarrow/links";
+  import SecuritySummary from "$lib/swarrow/SecuritySummary.svelte";
 
   const productImages = {
     chat: {
@@ -135,7 +135,7 @@
     </div>
   </section>
 
-  <LayeredSecurity />
+  <SecuritySummary />
 
   <section id="news" class="news" aria-labelledby="news-title">
     <div class="container">

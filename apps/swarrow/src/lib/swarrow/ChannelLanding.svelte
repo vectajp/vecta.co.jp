@@ -6,8 +6,8 @@
   import { site, siteName } from "./content";
   import FeatureIllustration from "./FeatureIllustration.svelte";
   import InquiryForm from "./InquiryForm.svelte";
-  import LayeredSecurity from "./LayeredSecurity.svelte";
   import { type LandingId, landingPages } from "./landingPages";
+  import SecuritySummary from "./SecuritySummary.svelte";
 
   let { product }: { product: LandingId } = $props();
   const content = $derived(landingPages[product]);
@@ -155,7 +155,7 @@
   {#if product === "cms"}
     <CmsFaq />
   {/if}
-  <LayeredSecurity />
+  <SecuritySummary />
   <InquiryForm {product} />
 </main>
 

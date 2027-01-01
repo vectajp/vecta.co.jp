@@ -10,6 +10,7 @@
     siteOgImage,
   } from "$lib/swarrow/content";
   import InquiryForm from "$lib/swarrow/InquiryForm.svelte";
+  import SecuritySummary from "$lib/swarrow/SecuritySummary.svelte";
 
   const product = products.find((item) => item.id === "call");
   const pageTitle = `SwarrowCall｜${product?.category ?? ""}`;
@@ -94,6 +95,7 @@
     </p>
   </section>
   <CallFaq />
+  <SecuritySummary />
   <InquiryForm product="call" />
 </main>
 

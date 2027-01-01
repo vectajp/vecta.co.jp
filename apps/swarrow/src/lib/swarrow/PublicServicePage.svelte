@@ -3,8 +3,8 @@
   import type { Snippet } from "svelte";
   import { productJsonLd, products, site, siteName } from "./content";
   import InquiryForm from "./InquiryForm.svelte";
-  import LayeredSecurity from "./LayeredSecurity.svelte";
   import { vectaHref } from "./links";
+  import SecuritySummary from "./SecuritySummary.svelte";
 
   type Shot = { src: string; alt: string; width: number; height: number };
   type Feature = {
@@ -150,7 +150,7 @@
       <figcaption>{resident.caption}</figcaption>
     </figure>
   </section>
-  <LayeredSecurity />
+  <SecuritySummary />
   <InquiryForm product={id} />
 </main>
 <style>

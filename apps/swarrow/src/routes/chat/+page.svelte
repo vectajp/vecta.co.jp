@@ -20,6 +20,7 @@
   } from "$lib/swarrow/content";
   import InquiryForm from "$lib/swarrow/InquiryForm.svelte";
   import { vectaHref } from "$lib/swarrow/links";
+  import SecuritySummary from "$lib/swarrow/SecuritySummary.svelte";
 
   const product = products.find((item) => item.id === "chat");
   const pageTitle = "SwarrowChat｜自治体ホームページ AIチャットボット";
@@ -443,6 +444,7 @@
       </p>
     </details>
   </section>
+  <SecuritySummary />
   <InquiryForm product="chat" />
 </main>
 <style>

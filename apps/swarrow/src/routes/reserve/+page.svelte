@@ -10,8 +10,8 @@
     siteName,
   } from "$lib/swarrow/content";
   import InquiryForm from "$lib/swarrow/InquiryForm.svelte";
-  import LayeredSecurity from "$lib/swarrow/LayeredSecurity.svelte";
   import { vectaHref } from "$lib/swarrow/links";
+  import SecuritySummary from "$lib/swarrow/SecuritySummary.svelte";
 
   const product = products.find((p) => p.id === "reserve");
   if (!product) throw new Error("SwarrowReserve is missing");
@@ -252,7 +252,7 @@
       </figure>
     </div>
   </section>
-  <LayeredSecurity />
+  <SecuritySummary />
   <InquiryForm product="reserve" />
 </main>
 
