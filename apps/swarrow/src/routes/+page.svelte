@@ -21,6 +21,12 @@
       width: 980,
       height: 760,
     },
+    reserve: {
+      src: "/reserve/center.jpg",
+      alt: "SwarrowReserveで予約できる公共施設のイメージ",
+      width: 1500,
+      height: 1049,
+    },
     call: {
       src: "/swarrow-call/phone-service.webp",
       alt: "住民からの電話にAIが応答するSwarrowCallのイラスト",
@@ -324,6 +330,41 @@
     padding-block: clamp(2.5rem, 5vw, 4rem);
   }
 
+  @media (min-width: 721px) {
+    .product-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 1fr 1fr;
+      grid-row: auto;
+      column-gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: end;
+      background: #edf7ff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .product-card:last-child:nth-child(odd) .product-media {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      width: 100%;
+      border-radius: 0;
+      aspect-ratio: 2.25;
+    }
+    .product-card:last-child:nth-child(odd) .product-media img {
+      min-height: 0;
+      object-position: center 84%;
+    }
+    .product-card:last-child:nth-child(odd) .text-link {
+      align-self: start;
+    }
+  }
+  @media (max-width: 1020px) {
+    .product-heading h2 {
+      font-size: clamp(1.3rem, 2.85vw, 1.65rem);
+    }
+    .product-heading img {
+      width: 2.25rem;
+    }
+  }
   @media (max-width: 720px) {
     .container {
       width: min(calc(100% - 2rem), 520px);

@@ -52,7 +52,7 @@ export const productNews = (
       title: '公共施設予約システム「SwarrowReserve」を開発しました',
       description:
         'カレンダーでの空き時間の選択から、SwarrowChat・LINE・自治体ホームページを通じた予約まで、画面例とともに紹介します。予約に合わせて扉を解錠するスマートロック連携も検証しています。',
-      products: ['chat', 'cms', 'line'],
+      products: ['chat', 'cms', 'line', 'reserve'],
     },
     {
       slug: 'swarrowreserve-rooms-202612',
@@ -66,7 +66,7 @@ export const productNews = (
       title: 'SwarrowReserveで部屋ごとに予約条件を設定できるようにしました',
       description:
         '開館時間や料金は施設全体で設定し、会議室やホールごとに異なる条件だけを変更できます。SwarrowChatで空き時間を探して申し込む流れも紹介します。',
-      products: ['chat'],
+      products: ['chat', 'reserve'],
     },
     {
       slug: 'swarrowchat-pdf-analysis-202612',
@@ -140,11 +140,11 @@ export const productNews = (
     },
     {
       slug: 'swarrowpost-202611',
-      image: '/article/swarrowpost-202611.jpg',
+      image: '/article/swarrowpost-202611-cover.jpg',
       imageAlt:
-        'SwarrowPostで年末年始のごみ収集日を案内する配信下書きとLINEの表示プレビュー',
-      imageWidth: 1248,
-      imageHeight: 720,
+        'SwarrowPost。職員がパソコンでお知らせを作成し、住民がLINEで受け取る画面のイメージ',
+      imageWidth: 1200,
+      imageHeight: 630,
       date: '2026-11-05',
       category: '開発レポート',
       title: '自治体向けLINE運用システム「SwarrowPost」を開発しました',
@@ -154,11 +154,11 @@ export const productNews = (
     },
     {
       slug: 'swarrowsite-202610',
-      image: '/article/swarrowsite-202610.jpg',
+      image: '/article/swarrowsite-202610-cover.jpg',
       imageAlt:
-        'SwarrowSiteで原稿のタイトル、担当部署、承認状況を確認する一覧画面',
-      imageWidth: 1440,
-      imageHeight: 900,
+        'SwarrowSite。自治体ホームページの原稿を編集し、公開前に内容を確認する画面のイメージ',
+      imageWidth: 1200,
+      imageHeight: 630,
       date: '2026-10-28',
       category: '開発レポート',
       title: '自治体ホームページ用CMS「SwarrowSite」を開発しました',

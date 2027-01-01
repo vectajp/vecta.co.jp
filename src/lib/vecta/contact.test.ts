@@ -12,7 +12,7 @@ describe('contact form validation', () => {
       subject: ' 導入相談 ',
       message: ' 質問本文 ',
     }
-    for (const product of ['chat', 'call', 'line', 'cms'] as const) {
+    for (const product of ['chat', 'call', 'line', 'cms', 'reserve'] as const) {
       const payload = buildContactPayload(values, product)
       expect(payload.subject).toBe(`[${inquiryProducts[product]}] 導入相談`)
       expect(payload.message).toBe(

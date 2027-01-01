@@ -1,3 +1,4 @@
+import { productLinks } from "@vecta/site-content/inquiries";
 /// <reference types="bun" />
 // cspell:ignore googletagmanager
 
@@ -13,7 +14,6 @@ import {
   downloadCtaLabel,
   heroCopy,
   jsonLd,
-  navItems,
   news,
   pageDescription,
   pageTitle,
@@ -34,7 +34,7 @@ describe("Swarrow product content", () => {
     expect(chatNews.length).toBeLessThan(news.length);
   });
 
-  test("defines four equally addressable products", () => {
+  test("defines five equally addressable products", () => {
     expect(site).toBe("https://swarrow.com");
     expect(siteName).toBe("Swarrow");
     expect(products.map(({ id }) => id)).toEqual([
@@ -42,18 +42,21 @@ describe("Swarrow product content", () => {
       "cms",
       "line",
       "call",
+      "reserve",
     ]);
     expect(products.map(({ name }) => name)).toEqual([
       "SwarrowChat",
       "SwarrowSite",
       "SwarrowPost",
       "SwarrowCall",
+      "SwarrowReserve",
     ]);
     expect(products.map(({ href }) => href)).toEqual([
       "/chat",
       "/cms",
       "/line",
       "/call",
+      "/reserve",
     ]);
     expect(products.every(({ benefit }) => benefit.length > 0)).toBe(true);
     expect(
@@ -108,16 +111,17 @@ describe("Swarrow product content", () => {
   });
 });
 
-describe("four-product search model", () => {
+describe("five-product search model", () => {
   test("uses one accurate title and description", () => {
     expect(pageTitle).toBe(
-      "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話",
+      "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・施設予約",
     );
     for (const phrase of [
       "SwarrowChat",
       "SwarrowSite",
       "SwarrowPost",
       "SwarrowCall",
+      "SwarrowReserve",
       "CMS",
       "LINE",
       "ホームページ",
@@ -128,7 +132,7 @@ describe("four-product search model", () => {
     expect(pageDescription).not.toMatch(/半減|70%削減|100%/);
   });
 
-  test("describes the site and four visible services in one graph", () => {
+  test("describes the site and five visible services in one graph", () => {
     const graph = jsonLd["@graph"] as readonly Record<string, unknown>[];
     expect(
       graph.filter((item) => item["@type"] === "Organization"),
@@ -136,24 +140,27 @@ describe("four-product search model", () => {
     expect(graph.filter((item) => item["@type"] === "WebSite")).toHaveLength(1);
 
     const services = graph.filter((item) => item["@type"] === "Service");
-    expect(services).toHaveLength(4);
+    expect(services).toHaveLength(5);
     expect(services.map((item) => item["@id"])).toEqual([
       "https://swarrow.com/#swarrow-chat",
       "https://swarrow.com/#swarrow-cms",
       "https://swarrow.com/#swarrow-line",
       "https://swarrow.com/#swarrow-call",
+      "https://swarrow.com/#swarrow-reserve",
     ]);
     expect(services.map((item) => item.name)).toEqual([
       "SwarrowChat",
       "SwarrowSite",
       "SwarrowPost",
       "SwarrowCall",
+      "SwarrowReserve",
     ]);
     expect(services.map((item) => item.url)).toEqual([
       "https://swarrow.com/chat",
       "https://swarrow.com/cms",
       "https://swarrow.com/line",
       "https://swarrow.com/call",
+      "https://swarrow.com/reserve",
     ]);
     expect(
       services.every(
@@ -188,17 +195,10 @@ describe("four-product search model", () => {
     }
   });
 
-  test("links global nav directly to product pages without a support anchor", () => {
-    expect(navItems.map(({ href }) => href)).toEqual([
-      "/chat",
-      "/cms",
-      "/line",
-      "/call",
-      "/#news",
-      "https://www.vecta.co.jp/company/",
-    ]);
-    expect(navItems.some(({ label }) => label === "導入支援")).toBe(false);
-    expect(navItems.some(({ label }) => label === "製品")).toBe(false);
+  test("lists each product once in the shared navigation", () => {
+    expect(productLinks.map((link) => [link.href, link.label])).toEqual(
+      products.map((product) => [product.href, product.name]),
+    );
   });
 
   test("provides per-product feature copy and customer success steps", () => {

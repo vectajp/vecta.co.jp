@@ -1,5 +1,6 @@
 <script lang="ts">
   import { siteHref } from '$lib/vecta/links'
+  import ProductFigure from '../ProductFigure.svelte'
 </script>
 
 <div class="article-body">
@@ -13,9 +14,42 @@
   <p>
     原稿の一覧には、担当部署と最終更新日時に加えて、「下書き」「承認待ち」「承認済み」の状態が並びます。広報担当者は、複数の部署が作成した記事のうち、どの原稿に確認が必要かを把握できます。
   </p>
+  <ProductFigure
+    src="/article/swarrowsite-202610.jpg"
+    width={1440}
+    height={900}
+    alt="原稿一覧に地域イベント、子育て相談窓口などの記事が並び、担当部署、承認状況、最終更新日時を確認できる"
+    caption="部署をまたいで、承認を待っている原稿を確認できます。"
+  />
   <h2>公開前に住民と同じ順序でページをたどる</h2>
   <p>
     パスワードを設定した試行サイトで、関係者だけがページを閲覧できます。トップページから相談会の案内にたどり着けるか、リンクから新しいチラシを開けるかなど、実際にページを移動しながら確認できます。
+  </p>
+  <h2>その後の機能追加でお知らせ画像の編集にも対応</h2>
+  <p>
+    子育て相談会のお知らせを例に、編集の流れを紹介します。まず、掲載したい画像を開き、ホームページに合わせて表示範囲や保存サイズを調整します。
+  </p>
+  <ProductFigure
+    src="/article/swarrowsite-editor.webp"
+    width={1470}
+    height={801}
+    alt="子育て相談会のチラシを見ながら、切り抜く範囲や保存サイズを調整するSwarrowSiteの画像編集画面"
+    caption="原稿の編集中に画像を開き、仕上がりを見ながら調整できます。"
+  />
+  <p>
+    開催日を目立たせたいときは、日時を枠で囲み、「参加無料・予約不要」といった文字を追加できます。参加条件や時間は本文にも記載しておくと、画像を見なくても内容が伝わります。
+  </p>
+  <ProductFigure
+    src="/article/swarrowsite-notice.webp"
+    width={511}
+    height={287}
+    alt="親子でほっと 子育て相談会。日時を赤枠で囲み、参加無料・予約不要と追記したお知らせ"
+    caption="開催日と参加条件を強調した作例"
+  />
+  <p>
+    <a href="/article/swarrowpost-202611/"
+      >SwarrowPost</a
+    >と連携すれば、公開した記事をもとにLINEの配信下書きも作れます。ホームページには詳しい開催案内を載せ、LINEでは開催日と記事へのリンクを案内する、といった使い分けができます。
   </p>
   <p>
     関連情報　<a href={siteHref('https://swarrow.com/cms')}

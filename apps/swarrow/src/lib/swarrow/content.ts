@@ -2,7 +2,7 @@ import { articleUrl, productNews } from "@vecta/site-content/news";
 export const site = "https://swarrow.com";
 export const siteName = "Swarrow";
 
-export type ProductId = "chat" | "cms" | "line" | "call";
+export type ProductId = import("@vecta/site-content/inquiries").InquiryProduct;
 
 export type OgImage = {
   path: `/${string}`;
@@ -90,6 +90,20 @@ export const products: readonly Product[] = [
       height: 992,
     },
   },
+  {
+    id: "reserve",
+    name: "SwarrowReserve",
+    category: "公共施設予約システム",
+    benefit:
+      "住民は会議室や体育館の空き時間を選んで申し込み、職員は予約台帳で審査や利用許可を管理できます。",
+    metaDescription:
+      "自治体向け公共施設予約システム「SwarrowReserve」。部屋別の利用時間や料金を設定し、空き枠の確認から申込、審査、利用許可まで管理できます。ホームページやLINEからも予約を受け付けられます。",
+    useCases: ["空き状況の確認", "施設予約", "職員審査", "利用許可"],
+    href: "/reserve",
+    backgroundIcon: "/swarrow/icon.png",
+    icon: "/swarrow/icon.png",
+    ogImage: { path: "/reserve/center.jpg", width: 1500, height: 1049 },
+  },
 ];
 
 export const heroCopy = {
@@ -159,9 +173,10 @@ export const callFeatureCopy: ProductFeatureCopy = {
   ],
 } as const;
 
-export const pageTitle = "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話";
+export const pageTitle =
+  "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・施設予約";
 export const pageDescription =
-  "自治体向けAIチャットボット「SwarrowChat」、ホームページCMS「SwarrowSite」、LINE運用システム「SwarrowPost」、AIコールセンター「SwarrowCall」。ホームページ・LINE・電話を通じた情報発信と住民対応を支援します。";
+  "自治体向けAIチャットボット「SwarrowChat」、ホームページCMS「SwarrowSite」、LINE運用システム「SwarrowPost」、電話対応を支援するAIコールセンター「SwarrowCall」、公共施設予約システム「SwarrowReserve」を紹介します。";
 
 export type CustomerSuccessStep = {
   phase: string;
@@ -325,15 +340,6 @@ export const companyOverviewLink: NavItem = {
   href: "https://www.vecta.co.jp/company/",
 };
 
-export const navItems: NavItem[] = [
-  { label: "SwarrowChat", href: "/chat" },
-  { label: "SwarrowSite", href: "/cms" },
-  { label: "SwarrowPost", href: "/line" },
-  { label: "SwarrowCall", href: "/call" },
-  { label: "ニュース", href: "/#news" },
-  companyOverviewLink,
-];
-
 const organizationId = `${site}/#organization`;
 
 const organizationEntity = {
@@ -360,7 +366,7 @@ const buildServiceEntity = (product: Product) =>
     areaServed: "日本",
   }) as const;
 
-// 構造化データ: 提供事業者、Web サイト、公開中の4製品。トップページ専用。
+// 構造化データ: 提供事業者、Web サイト、公開中の製品。トップページ専用。
 export const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [

@@ -1,9 +1,10 @@
 <script lang="ts">
   import IsmsCertification from "@vecta/site-content/IsmsCertification.svelte";
+  import ProductNav from "@vecta/site-content/ProductNav.svelte";
   import { setContext } from "svelte";
   import { page } from "$app/state";
   import ContactModal from "$lib/swarrow/ContactModal.svelte";
-  import { companyOverviewLink, navItems } from "$lib/swarrow/content";
+  import { companyOverviewLink } from "$lib/swarrow/content";
   import ImageLightbox from "$lib/swarrow/ImageLightbox.svelte";
   import { vectaHref } from "$lib/swarrow/links";
 
@@ -65,17 +66,12 @@
       <span class="brand-name">Swarrow</span>
     </a>
 
-    <nav class="sc-nav" aria-label="グローバルナビゲーション">
-      {#each navItems as item (item.label)}
-        <a
-          class="sc-nav-link"
-          aria-current={page.url.pathname.replace(/\/$/, "") === item.href ? "page" : undefined}
-          href={item === companyOverviewLink ? companyHref : item.href}
-        >
-          {item.label}
-        </a>
-      {/each}
-    </nav>
+    <ProductNav
+      productHref={(path)=>path}
+      newsHref="/#news"
+      {companyHref}
+      current={page.url.pathname.replace(/\/$/, "")}
+    />
   </header>
 
   {@render children()}
@@ -221,24 +217,6 @@
     letter-spacing: 0.02em;
     line-height: 1;
   }
-  .sc-nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.8rem, 2vw, 1.9rem);
-  }
-  .sc-nav-link {
-    font-size: 0.95rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .sc-nav-link[aria-current="page"] {
-    color: var(--sc-blue);
-    box-shadow: 0 3px 0 var(--sc-blue);
-  }
-  .sc-nav-link:hover {
-    color: var(--sage-deep);
-  }
-
   /* ===== Footer ===== */
   .vecta-footer {
     background: var(--navy);
@@ -294,9 +272,9 @@
   }
 
   /* ===== Reveal(JS+モーション時のみ) =====
-                                                     [data-reveal] 要素自体は子ページ(+page.svelte 等)のテンプレートにのみ
-                                                     存在するため、Svelte のスタイルスコープが自コンポーネントの実在要素
-                                                     にしか適用されない制約を回避する目的でセレクタ全体を :global() 化する。 */
+                                                             [data-reveal] 要素自体は子ページ(+page.svelte 等)のテンプレートにのみ
+                                                             存在するため、Svelte のスタイルスコープが自コンポーネントの実在要素
+                                                             にしか適用されない制約を回避する目的でセレクタ全体を :global() 化する。 */
   :global(.motion [data-reveal]) {
     opacity: 0;
     transform: translateY(20px);
@@ -321,32 +299,31 @@
     }
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 680px) {
     .sc-header {
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 8px 20px;
+      gap: 6px;
+      padding: 8px clamp(12px, 4vw, 20px);
+    }
+    .brand {
+      gap: 5px;
     }
     .brand-mark {
       width: 26px;
       height: 26px;
     }
-    .sc-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      order: 3;
-      width: 100%;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .sc-nav-link {
-      font-size: 14px;
-      text-align: center;
-      padding: 5px 0;
-      line-height: 1.4;
+    .brand-name {
+      font-size: clamp(16px, 4.8vw, 22px);
     }
   }
-
+  @media (max-width: 350px) {
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+    }
+    .brand-name {
+      font-size: 15px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .lp :global(*),
     .lp :global(*)::before,
