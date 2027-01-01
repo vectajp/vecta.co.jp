@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
-  import { productLinks } from './inquiries'
+  import { productGroups } from './inquiries'
 
   let {
     productHref,
@@ -86,18 +86,28 @@
       </svg>
     </summary>
     <div class="menu">
-      {#each productLinks as item (item.href)}
-        <a
-          href={productHref(item.href)}
-          aria-current={current === item.href ? 'page' : undefined}
-          onclick={close}
-        >
-          <span>{item.label}</span>
-          <span class="usage">{item.usage}</span>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <path d="M2 8h12m-5-5 5 5-5 5" />
-          </svg>
-        </a>
+      {#each productGroups as group (group.title)}
+        <section class="product-group" aria-label={group.title}>
+          <div class="section-title" aria-hidden="true">{group.title}</div>
+          {#each group.links as item (item.href)}
+            <a
+              href={productHref(item.href)}
+              aria-current={current === item.href ? 'page' : undefined}
+              onclick={close}
+            >
+              <span>{item.label}</span>
+              <span class="usage">{item.usage}</span>
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path d="M2 8h12m-5-5 5 5-5 5" />
+              </svg>
+            </a>
+          {/each}
+        </section>
       {/each}
     </div>
   </details>
@@ -144,7 +154,7 @@
     text-decoration: none;
   }
   details {
-    position: relative;
+    position: static;
   }
   nav a:focus-visible,
   summary:focus-visible {
@@ -171,16 +181,31 @@
     box-sizing: border-box;
     position: absolute;
     top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 352px;
-    padding: 9px;
+    right: max(14px, 5vw);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(632px, calc(100vw - 28px));
+    padding: 18px 0;
     background: white;
     border: 1px solid #dce5ef;
     border-radius: 16px;
     box-shadow: 0 16px 48px rgb(9 32 69 / 14%);
-    max-height: calc(100dvh - 84px);
+    max-height: calc(100dvh - 100px);
+    overscroll-behavior: contain;
     overflow: auto;
+  }
+  .product-group {
+    min-width: 0;
+    padding: 0 14px;
+  }
+  .product-group + .product-group {
+    border-left: 1px solid #dce5ef;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #365879;
+    padding: 4px 15px 10px;
   }
   .menu a {
     display: grid;
@@ -204,22 +229,55 @@
     font-weight: 500;
     font-size: 13px;
   }
+  @media (min-width: 681px) {
+    nav {
+      position: relative;
+    }
+    .menu {
+      right: 0;
+      width: min(632px, 88vw);
+    }
+  }
   @media (max-width: 680px) {
     nav {
       gap: clamp(12px, 3.7vw, 22px);
       font-size: 14px;
     }
-    details {
-      position: static;
-    }
+
     summary {
       gap: 2px;
     }
     .menu {
-      width: min(352px, calc(100vw - 28px));
-      left: auto;
       right: 14px;
-      transform: none;
+      max-height: calc(100dvh - 76px);
+      padding: 12px 0;
+    }
+  }
+  @media (max-width: 580px) {
+    .menu {
+      right: 8px;
+      width: calc(100vw - 16px);
+      border-radius: 12px;
+    }
+    .product-group {
+      padding: 0 5px;
+    }
+    .menu a {
+      padding: 10px 6px;
+      grid-template-columns: 1fr;
+      font-size: clamp(13px, 3.75vw, 16px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .usage {
+      font-size: clamp(11px, 3vw, 13px);
+    }
+    .section-title {
+      font-size: clamp(11.5px, 3.3vw, 14px);
+      padding: 3px 6px 6px;
+    }
+    .menu svg {
+      display: none;
     }
   }
   @media (max-width: 380px) {

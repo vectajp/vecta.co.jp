@@ -34,7 +34,7 @@ describe("Swarrow product content", () => {
     expect(chatNews.length).toBeLessThan(news.length);
   });
 
-  test("defines five equally addressable products", () => {
+  test("defines seven equally addressable products", () => {
     expect(site).toBe("https://swarrow.com");
     expect(siteName).toBe("Swarrow");
     expect(products.map(({ id }) => id)).toEqual([
@@ -42,21 +42,27 @@ describe("Swarrow product content", () => {
       "cms",
       "line",
       "call",
+      "form",
       "reserve",
+      "alert",
     ]);
     expect(products.map(({ name }) => name)).toEqual([
       "SwarrowChat",
       "SwarrowSite",
       "SwarrowPost",
       "SwarrowCall",
+      "SwarrowForm",
       "SwarrowReserve",
+      "SwarrowAlert",
     ]);
     expect(products.map(({ href }) => href)).toEqual([
       "/chat",
       "/cms",
       "/line",
       "/call",
+      "/form",
       "/reserve",
+      "/alert",
     ]);
     expect(products.every(({ benefit }) => benefit.length > 0)).toBe(true);
     expect(
@@ -111,17 +117,19 @@ describe("Swarrow product content", () => {
   });
 });
 
-describe("five-product search model", () => {
+describe("seven-product search model", () => {
   test("uses one accurate title and description", () => {
     expect(pageTitle).toBe(
-      "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・施設予約",
+      "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・電子申請・施設予約・防災",
     );
     for (const phrase of [
       "SwarrowChat",
       "SwarrowSite",
       "SwarrowPost",
       "SwarrowCall",
+      "SwarrowForm",
       "SwarrowReserve",
+      "SwarrowAlert",
       "CMS",
       "LINE",
       "ホームページ",
@@ -132,7 +140,7 @@ describe("five-product search model", () => {
     expect(pageDescription).not.toMatch(/半減|70%削減|100%/);
   });
 
-  test("describes the site and five visible services in one graph", () => {
+  test("describes the site and seven visible services in one graph", () => {
     const graph = jsonLd["@graph"] as readonly Record<string, unknown>[];
     expect(
       graph.filter((item) => item["@type"] === "Organization"),
@@ -140,27 +148,33 @@ describe("five-product search model", () => {
     expect(graph.filter((item) => item["@type"] === "WebSite")).toHaveLength(1);
 
     const services = graph.filter((item) => item["@type"] === "Service");
-    expect(services).toHaveLength(5);
+    expect(services).toHaveLength(7);
     expect(services.map((item) => item["@id"])).toEqual([
       "https://swarrow.com/#swarrow-chat",
       "https://swarrow.com/#swarrow-cms",
       "https://swarrow.com/#swarrow-line",
       "https://swarrow.com/#swarrow-call",
+      "https://swarrow.com/#swarrow-form",
       "https://swarrow.com/#swarrow-reserve",
+      "https://swarrow.com/#swarrow-alert",
     ]);
     expect(services.map((item) => item.name)).toEqual([
       "SwarrowChat",
       "SwarrowSite",
       "SwarrowPost",
       "SwarrowCall",
+      "SwarrowForm",
       "SwarrowReserve",
+      "SwarrowAlert",
     ]);
     expect(services.map((item) => item.url)).toEqual([
       "https://swarrow.com/chat",
       "https://swarrow.com/cms",
       "https://swarrow.com/line",
       "https://swarrow.com/call",
+      "https://swarrow.com/form",
       "https://swarrow.com/reserve",
+      "https://swarrow.com/alert",
     ]);
     expect(
       services.every(

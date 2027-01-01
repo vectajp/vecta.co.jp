@@ -8,13 +8,15 @@ describe('vecta site content', () => {
     expect(site.description).toContain('公共性')
   })
 
-  test('links the five Swarrow services, news and company information', () => {
+  test('links the seven Swarrow services, news and company information', () => {
     expect(navItems).toEqual([
       { href: 'https://swarrow.com/chat', label: 'SwarrowChat' },
       { href: 'https://swarrow.com/cms', label: 'SwarrowSite' },
       { href: 'https://swarrow.com/line', label: 'SwarrowPost' },
       { href: 'https://swarrow.com/call', label: 'SwarrowCall' },
+      { href: 'https://swarrow.com/form', label: 'SwarrowForm' },
       { href: 'https://swarrow.com/reserve', label: 'SwarrowReserve' },
+      { href: 'https://swarrow.com/alert', label: 'SwarrowAlert' },
       { href: '/article/', label: 'ニュース' },
       { href: '/company/', label: '会社情報' },
     ])

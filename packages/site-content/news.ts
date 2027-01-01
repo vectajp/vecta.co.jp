@@ -10,8 +10,39 @@ export const newsCategories = [
 
 export type NewsCategory = (typeof newsCategories)[number]
 
+export const shelterDemo =
+  'https://site.swarrow.com/s/22983f76-fa5b-42da-a960-b4ce9dc66c51/index.html?view=shelter-demo'
+
 export const productNews = (
   [
+    {
+      slug: 'swarrowalert-202701',
+      image: '/article/swarrowalert-202701.jpg',
+      imageAlt:
+        'SwarrowAlertの災害情報発表画面。発表・訂正・解除と避難所の受入状況を管理',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2027-01-01',
+      category: '開発レポート',
+      title: '自治体向け防災情報管理システム「SwarrowAlert」を開発しました',
+      description:
+        '災害情報の発表・訂正・解除を一つの画面で管理します。ホームページ、チャット、電話、LINEでの案内の流れと、避難所の受入状況を確認できるデモを紹介します。',
+      products: ['alert', 'chat', 'cms', 'line', 'call'],
+    },
+    {
+      slug: 'swarrowform-202612',
+      image: '/article/swarrowform-202612.jpg',
+      imageAlt:
+        'SwarrowFormの受付箱。複数の窓口から届く申請の審査状況と担当を一覧で確認',
+      imageWidth: 1200,
+      imageHeight: 630,
+      date: '2026-12-31',
+      category: '開発レポート',
+      title: '自治体向け電子申請システム「SwarrowForm」を開発しました',
+      description:
+        'WebやLINEなどから届く申請を一つの受付箱で管理できます。住民がチャットで手続きを探し、記入例を見ながら申し込む流れと、職員の審査画面を紹介します。',
+      products: ['form', 'chat', 'cms', 'line', 'reserve'],
+    },
     {
       slug: 'swarrowchat-search-202701',
       image: '/article/swarrowchat-search-202701.png',

@@ -146,7 +146,7 @@ describe("Swarrow and Vecta brand roles", () => {
 });
 
 describe("Swarrow series homepage", () => {
-  test("puts all five product links in the first section without a separate video hero", () => {
+  test("puts all seven product links in the first section without a separate video hero", () => {
     const main =
       html.match(/<main id="top"[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
     const firstSection =
@@ -386,6 +386,8 @@ describe("crawlability baseline", () => {
       "https://swarrow.com/call",
       "https://swarrow.com/line",
       "https://swarrow.com/cms",
+      "https://swarrow.com/form",
+      "https://swarrow.com/alert",
       "https://swarrow.com/reserve",
       "https://swarrow.com/security/",
       "https://swarrow.com/cms/checks",
@@ -435,13 +437,15 @@ describe("final search contract", () => {
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = metaContent("name", "description");
     expect(title).toBe(
-      "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・施設予約",
+      "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・電子申請・施設予約・防災",
     );
     expect(description).toContain("SwarrowChat");
     expect(description).toContain("SwarrowSite");
     expect(description).toContain("SwarrowPost");
     expect(description).toContain("SwarrowCall");
     expect(description).toContain("SwarrowReserve");
+    expect(description).toContain("SwarrowAlert");
+    expect(description).toContain("SwarrowForm");
     expect(description).toContain("CMS");
     expect(description).toContain("LINE");
     expect(metaContent("property", "og:site_name")).toBe("Swarrow");
@@ -465,7 +469,7 @@ describe("final search contract", () => {
     expect(existsSync(`static${siteOgImage.path}`)).toBe(true);
   });
 
-  test("renders one H1 and all five services in visible body content", () => {
+  test("renders one H1 and all seven services in visible body content", () => {
     const body = html.split("<body")[1] ?? "";
     expect(countMatches(body, /<h1\b/g)).toBe(1);
     expect(body).toContain("SwarrowChat");
@@ -488,7 +492,7 @@ describe("final search contract", () => {
     const graph = data["@graph"] as Array<Record<string, unknown>>;
     const services = graph.filter((item) => item["@type"] === "Service");
     expect(graph.some((item) => item["@type"] === "WebSite")).toBe(true);
-    expect(services).toHaveLength(5);
+    expect(services).toHaveLength(7);
     for (const service of services) {
       expect(body).toContain(String(service.name));
       expect(body).toContain(String(service.serviceType));
@@ -638,5 +642,25 @@ test("makes facility reservations reachable through the product menu and dedicat
     /(?:src|srcset)="(\/reserve\/[^"]+)"/g,
   )) {
     expect(existsSync(`static${path}`)).toBe(true);
+  }
+});
+
+test("groups seven products and links the new services to the right inquiry forms and articles", async () => {
+  const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
+  expect(header).toContain("情報発信・住民対応");
+  expect(header).toContain("行政手続き・施設管理");
+  for (const [id, slug] of [
+    ["form", "swarrowform-202612"],
+    ["alert", "swarrowalert-202701"],
+  ]) {
+    const page = await Bun.file(`build/${id}.html`).text();
+    expect(page).toContain(`rel="canonical" href="https://swarrow.com/${id}"`);
+    expect(page).toContain(`src="https://www.vecta.co.jp/contact/${id}/"`);
+    expect(page).toContain(`href="https://www.vecta.co.jp/article/${slug}/"`);
+    expect(countMatches(page, /<h1\b/g)).toBe(1);
+    expect(hasNoHeadingLevelSkips(headingLevels(page))).toBe(true);
+    for (const [, path] of page.matchAll(/src="(\/(?:form|alert)\/[^"]+)"/g)) {
+      expect(existsSync(`static${path}`)).toBe(true);
+    }
   }
 });

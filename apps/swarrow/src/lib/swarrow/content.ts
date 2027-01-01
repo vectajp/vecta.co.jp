@@ -91,6 +91,20 @@ export const products: readonly Product[] = [
     },
   },
   {
+    id: "form",
+    name: "SwarrowForm",
+    category: "電子申請システム",
+    benefit:
+      "Webフォーム、自治体ホームページ、LINE、チャットから提出された申請を一つの受付箱で確認できます。",
+    metaDescription:
+      "自治体向け電子申請システム「SwarrowForm」。Webフォームを単独で公開でき、ホームページやLINE、チャットから届く申請も一つの受付箱で管理できます。施設予約の団体登録にも対応します。",
+    useCases: ["電子申請", "受付管理", "補正依頼", "団体登録"],
+    href: "/form",
+    backgroundIcon: "/swarrow/icon.png",
+    icon: "/swarrow/icon.png",
+    ogImage: { path: "/form/cover.jpg", width: 1200, height: 630 },
+  },
+  {
     id: "reserve",
     name: "SwarrowReserve",
     category: "公共施設予約システム",
@@ -103,6 +117,20 @@ export const products: readonly Product[] = [
     backgroundIcon: "/swarrow/icon.png",
     icon: "/swarrow/icon.png",
     ogImage: { path: "/reserve/center.jpg", width: 1500, height: 1049 },
+  },
+  {
+    id: "alert",
+    name: "SwarrowAlert",
+    category: "防災情報管理システム",
+    benefit:
+      "災害情報の発表・訂正・解除と避難所の受入状況を管理し、契約中の媒体に合わせて案内できます。",
+    metaDescription:
+      "自治体向け防災情報管理システム「SwarrowAlert」。ホームページの災害時表示、避難所の受入状況と地図、チャット・電話の案内、LINEの配信下書きを管理できます。非公開の訓練にも対応します。",
+    useCases: ["災害時表示", "避難所管理", "発表・訂正・解除", "防災訓練"],
+    href: "/alert",
+    backgroundIcon: "/swarrow/icon.png",
+    icon: "/swarrow/icon.png",
+    ogImage: { path: "/alert/cover.jpg", width: 1200, height: 630 },
   },
 ];
 
@@ -174,9 +202,9 @@ export const callFeatureCopy: ProductFeatureCopy = {
 } as const;
 
 export const pageTitle =
-  "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・施設予約";
+  "Swarrow｜自治体向けAIチャット・CMS・LINE運用・AI電話・電子申請・施設予約・防災";
 export const pageDescription =
-  "自治体向けAIチャットボット「SwarrowChat」、ホームページCMS「SwarrowSite」、LINE運用システム「SwarrowPost」、電話対応を支援するAIコールセンター「SwarrowCall」、公共施設予約システム「SwarrowReserve」を紹介します。";
+  "自治体のホームページ・LINE・電話での情報発信と住民対応を支えるSwarrowChat、SwarrowSite（CMS）、SwarrowPost、SwarrowCall、電子申請のSwarrowForm、施設予約のSwarrowReserve、防災情報管理のSwarrowAlertをご紹介します。";
 
 export type CustomerSuccessStep = {
   phase: string;

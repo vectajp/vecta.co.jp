@@ -21,6 +21,18 @@
       width: 980,
       height: 760,
     },
+    form: {
+      src: "/form/inbox.png",
+      alt: "SwarrowFormで申請の受付経路や担当、審査状況を確認する画面",
+      width: 1196,
+      height: 686,
+    },
+    alert: {
+      src: "/alert/hall.jpg",
+      alt: "SwarrowAlertの防災情報を扱う公共施設のイメージ",
+      width: 1600,
+      height: 700,
+    },
     reserve: {
       src: "/reserve/center.jpg",
       alt: "SwarrowReserveで予約できる公共施設のイメージ",
@@ -101,7 +113,7 @@
           </div>
           <div
             class="product-media"
-            class:chat-preview={product.id === "chat"}
+            class:chat-preview={product.id === "chat" || product.id === "form"}
             class:device-preview={product.id === "cms" || product.id === "line"}
           >
             <img

@@ -4,22 +4,34 @@ export const inquiryProducts = {
   line: 'SwarrowPost',
   cms: 'SwarrowSite',
   reserve: 'SwarrowReserve',
+  form: 'SwarrowForm',
+  alert: 'SwarrowAlert',
 } as const
 
 export type InquiryProduct = keyof typeof inquiryProducts
 
-const uses = {
-  chat: 'AIチャットボット',
-  cms: 'ホームページCMS',
-  line: 'LINE運用',
-  call: 'AIコールセンター',
-  reserve: '公共施設予約',
-} satisfies Record<InquiryProduct, string>
+function product(id: InquiryProduct, usage: string) {
+  return { href: `/${id}`, label: inquiryProducts[id], usage }
+}
 
-export const productLinks = (Object.keys(uses) as InquiryProduct[]).map(
-  (id) => ({
-    href: `/${id}`,
-    label: inquiryProducts[id],
-    usage: uses[id],
-  }),
-)
+export const productGroups = [
+  {
+    title: '情報発信・住民対応',
+    links: [
+      product('chat', 'AIチャットボット'),
+      product('cms', 'ホームページCMS'),
+      product('line', 'LINE運用'),
+      product('call', 'AIコールセンター'),
+    ],
+  },
+  {
+    title: '行政手続き・施設管理',
+    links: [
+      product('form', '電子申請'),
+      product('reserve', '公共施設予約'),
+      product('alert', '防災情報管理'),
+    ],
+  },
+]
+
+export const productLinks = productGroups.flatMap((group) => group.links)

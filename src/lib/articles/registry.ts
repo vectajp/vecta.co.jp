@@ -5,6 +5,8 @@ const productArticleComponents: Record<
   (typeof productNews)[number]['slug'],
   ArticleComponentLoader
 > = {
+  'swarrowalert-202701': () => import('./posts/SwarrowAlert202701.svelte'),
+  'swarrowform-202612': () => import('./posts/SwarrowForm202612.svelte'),
   'swarrowchat-search-202701': () =>
     import('./posts/SwarrowChatSearch202701.svelte'),
   'swarrow-assistant-202612': () =>
