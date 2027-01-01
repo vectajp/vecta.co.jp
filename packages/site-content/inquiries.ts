@@ -11,7 +11,7 @@ export const inquiryProducts = {
 export type InquiryProduct = keyof typeof inquiryProducts
 
 function product(id: InquiryProduct, ...usage: string[]) {
-  return { href: `/${id}`, label: inquiryProducts[id], usage }
+  return { id, href: `/${id}`, label: inquiryProducts[id], usage }
 }
 
 export const productGroups = [

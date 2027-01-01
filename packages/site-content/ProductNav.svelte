@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte'
   import { productGroups } from './inquiries'
+  import ServiceIcon from './ServiceIcon.svelte'
 
   let {
     productHref,
@@ -97,13 +98,17 @@
               aria-current={current === item.href ? 'page' : undefined}
               onclick={close}
             >
-              <span class="usage"
-                >{#each item.usage as phrase (phrase)}
-                  <span>{phrase}</span>
-                {/each}</span
-              >
-              <span class="name">{item.label}</span>
+              <ServiceIcon product={item.id} />
+              <span class="service-copy">
+                <span class="usage"
+                  >{#each item.usage as phrase (phrase)}
+                    <span>{phrase}</span>
+                  {/each}</span
+                >
+                <span class="name">{item.label}</span>
+              </span>
               <svg
+                class="arrow"
                 viewBox="0 0 16 16"
                 width="16"
                 height="16"
@@ -202,7 +207,7 @@
   }
   .product-group {
     min-width: 0;
-    padding: 0 14px;
+    padding: 0 12px;
   }
   .product-group + .product-group {
     border-left: 1px solid #dce5ef;
@@ -218,24 +223,27 @@
     font-size: 14px;
     font-weight: 700;
     color: #365879;
-    padding: 4px 12px 10px;
+    padding: 4px 10px 10px;
   }
   .menu a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     align-content: start;
-    gap: 3px 10px;
-    padding: 11px 12px;
+    gap: 10px;
+    padding: 11px 10px;
     font-size: 17px;
     border-radius: 9px;
   }
   .menu a:is(:hover, :focus-visible, [aria-current]) {
     background: #eff7ff;
   }
-  .menu svg {
-    grid-column: 2;
-    grid-row: 1 / 3;
+  .service-copy {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+  .arrow {
     color: #2366b5;
   }
   .usage {
@@ -255,7 +263,7 @@
     }
     .menu {
       right: 0;
-      width: min(704px, 88vw);
+      width: min(760px, 88vw);
     }
   }
   @media (max-width: 680px) {
@@ -273,12 +281,19 @@
       padding: 12px 0;
     }
   }
-  @media (min-width: 581px) and (max-width: 799px) {
+  @media (max-width: 865px) {
     .menu a {
+      --service-icon-size: 34px;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px;
+      padding-inline: 8px;
       font-size: 15px;
     }
     .product-group {
       padding-inline: 8px;
+    }
+    .arrow {
+      display: none;
     }
   }
   @media (max-width: 580px) {
@@ -288,12 +303,14 @@
       border-radius: 12px;
     }
     .product-group {
-      padding: 0 5px;
+      padding: 0 3px;
     }
     .menu a {
-      padding: 10px 6px;
-      grid-template-columns: 1fr;
-      font-size: clamp(13px, 3.75vw, 16px);
+      --service-icon-size: clamp(22px, 6vw, 32px);
+      --service-icon-padding: 0.12em;
+      padding: 10px 4px;
+      gap: 5px;
+      font-size: clamp(13px, 3.55vw, 16px);
       white-space: normal;
       overflow-wrap: anywhere;
     }
@@ -304,8 +321,13 @@
       font-size: clamp(11.5px, 3.3vw, 14px);
       padding: 3px 6px 6px;
     }
-    .menu svg {
-      display: none;
+  }
+  @media (max-width: 360px) {
+    .menu a {
+      --service-icon-size: 16px;
+      --service-icon-padding: 0;
+      --service-icon-background: transparent;
+      gap: 4px;
     }
   }
   @media (max-width: 380px) {

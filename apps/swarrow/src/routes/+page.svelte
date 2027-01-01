@@ -1,12 +1,13 @@
 <script lang="ts">
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
+  import { productLinks } from "@vecta/site-content/inquiries";
+  import ServiceIcon from "@vecta/site-content/ServiceIcon.svelte";
   import {
     heroCopy,
     jsonLd,
     news,
     pageDescription,
     pageTitle,
-    products,
     site,
     siteName,
     siteOgImage,
@@ -97,18 +98,22 @@
   >
     <h1 id="products-title">{heroCopy.title}</h1>
     <div class="products-grid">
-      {#each products as product (product.id)}
+      {#each productLinks as product (product.id)}
         {@const image = productImages[product.id]}
         <a
           class="product-card"
           href={product.href}
-          aria-labelledby={`product-${product.id}`}
+          aria-labelledby={`product-${product.id} product-name-${product.id}`}
         >
           <div class="product-heading">
-            <img src={product.icon} alt="" width="120" height="120">
+            <ServiceIcon product={product.id} />
             <div>
-              <h2 id={`product-${product.id}`}>{product.name}</h2>
-              <p>{product.category}</p>
+              <h2 id={`product-${product.id}`}>
+                {#each product.usage as phrase (phrase)}
+                  <span>{phrase}</span>
+                {/each}
+              </h2>
+              <p id={`product-name-${product.id}`}>{product.label}</p>
             </div>
           </div>
           <div
@@ -220,22 +225,21 @@
     min-width: 0;
   }
   .product-heading {
+    --service-icon-size: clamp(2.75rem, 5vw, 4rem);
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-  }
-  .product-heading img {
-    width: clamp(3rem, 5vw, 4rem);
-    height: auto;
-    flex: 0 0 auto;
+    gap: clamp(0.625rem, 1.2vw, 1rem);
   }
   .product-heading h2 {
-    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-size: clamp(1.125rem, 2.52vw, 2rem);
+  }
+  .product-heading h2 span {
+    display: inline-block;
   }
   .product-heading p {
     margin: 0.2rem 0 0;
     color: var(--sc-text-secondary);
-    line-height: 1.6;
+    line-height: 1.5;
     font-weight: 600;
   }
   .product-media {
@@ -369,14 +373,6 @@
       align-self: start;
     }
   }
-  @media (max-width: 1020px) {
-    .product-heading h2 {
-      font-size: clamp(1.3rem, 2.85vw, 1.65rem);
-    }
-    .product-heading img {
-      width: 2.25rem;
-    }
-  }
   @media (max-width: 720px) {
     .container {
       width: min(calc(100% - 2rem), 520px);
@@ -389,6 +385,9 @@
       grid-template-rows: auto;
       grid-row: auto;
       gap: 0.75rem;
+    }
+    .product-heading h2 {
+      font-size: clamp(1.25rem, 5.2vw, 1.625rem);
     }
     .product-heading p {
       font-size: 0.875rem;

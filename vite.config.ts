@@ -6,6 +6,9 @@ const DEV_SERVER_PORT = 4321
 const PREVIEW_SERVER_PORT = 4173
 
 export default defineConfig({
+  ssr: {
+    noExternal: ['@lucide/svelte'],
+  },
   server: {
     port: DEV_SERVER_PORT,
     strictPort: true,

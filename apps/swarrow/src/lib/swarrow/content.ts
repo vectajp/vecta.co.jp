@@ -1,3 +1,4 @@
+import { productLinks } from "@vecta/site-content/inquiries";
 import { articleUrl, productNews } from "@vecta/site-content/news";
 export const site = "https://swarrow.com";
 export const siteName = "Swarrow";
@@ -377,12 +378,16 @@ const organizationEntity = {
   url: "https://www.vecta.co.jp/",
 } as const;
 
-const buildServiceEntity = (product: Product) =>
-  ({
+const buildServiceEntity = (productId: ProductId, serviceType?: string) => {
+  const product = products.find((item) => item.id === productId);
+  if (!product) {
+    throw new Error(`unknown product id: ${productId}`);
+  }
+  return {
     "@type": "Service",
     "@id": `${site}/#swarrow-${product.id}`,
     name: product.name,
-    serviceType: product.category,
+    serviceType: serviceType ?? product.category,
     category: product.category,
     description: product.benefit,
     url: `${site}${product.href}`,
@@ -392,7 +397,8 @@ const buildServiceEntity = (product: Product) =>
       audienceType: "自治体",
     },
     areaServed: "日本",
-  }) as const;
+  } as const;
+};
 
 // 構造化データ: 提供事業者、Web サイト、公開中の製品。トップページ専用。
 export const jsonLd = {
@@ -407,18 +413,16 @@ export const jsonLd = {
       description: pageDescription,
       publisher: { "@id": organizationId },
     },
-    ...products.map(buildServiceEntity),
+    ...productLinks.map(({ id, usage }) =>
+      buildServiceEntity(id, usage.join("")),
+    ),
   ],
 } as const;
 
 // 構造化データ: 提供事業者と該当製品の Service のみ。製品ページ専用。
 export const productJsonLd = (productId: ProductId) => {
-  const product = products.find((item) => item.id === productId);
-  if (!product) {
-    throw new Error(`unknown product id: ${productId}`);
-  }
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationEntity, buildServiceEntity(product)],
+    "@graph": [organizationEntity, buildServiceEntity(productId)],
   } as const;
 };

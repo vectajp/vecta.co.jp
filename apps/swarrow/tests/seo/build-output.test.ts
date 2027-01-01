@@ -493,9 +493,15 @@ describe("final search contract", () => {
     const services = graph.filter((item) => item["@type"] === "Service");
     expect(graph.some((item) => item["@type"] === "WebSite")).toBe(true);
     expect(services).toHaveLength(7);
+    const headings = Array.from(
+      body.matchAll(/<h2 id="product-[^"]+"[^>]*>([\s\S]*?)<\/h2>/g),
+      ([, title]) => title.replace(/<[^>]+>/g, "").trim(),
+    );
+    expect(headings).toEqual(
+      services.map((service) => String(service.serviceType)),
+    );
     for (const service of services) {
       expect(body).toContain(String(service.name));
-      expect(body).toContain(String(service.serviceType));
     }
   });
 
