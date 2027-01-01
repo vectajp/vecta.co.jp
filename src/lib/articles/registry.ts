@@ -21,6 +21,8 @@ const productArticleComponents: Record<
     import('./posts/MiyakonojoGdxInterview202612.svelte'),
   'swarrowchat-pdf-pages-202611': () =>
     import('./posts/SwarrowChatPdfPages202611.svelte'),
+  'swarrowpost-202611': () => import('./posts/SwarrowPost202611.svelte'),
+  'swarrowsite-202610': () => import('./posts/SwarrowSite202610.svelte'),
   'miyakonojo-ai-window-launch-202610': () =>
     import('./posts/MiyakonojoAiWindowLaunch202610.svelte'),
   'swarrowchat-usage-report-202607': () =>

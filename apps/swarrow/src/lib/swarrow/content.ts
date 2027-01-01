@@ -302,7 +302,7 @@ export type News = {
   text: string;
   href: string;
   category: string;
-  products: readonly ("chat" | "call")[];
+  products: readonly ProductId[];
 };
 
 export const news: News[] = productNews.map((item) => ({

@@ -51,8 +51,8 @@ export const productNews = (
       category: '開発レポート',
       title: '公共施設予約システム「SwarrowReserve」を開発しました',
       description:
-        '住民はカレンダーで空き時間を選び、そのまま利用を申し込めます。職員は施設の運用に合わせて、申込時に予約を確定するか、内容を審査するかを設定できます。',
-      products: ['chat'],
+        'カレンダーでの空き時間の選択から、SwarrowChat・LINE・自治体ホームページを通じた予約まで、画面例とともに紹介します。予約に合わせて扉を解錠するスマートロック連携も検証しています。',
+      products: ['chat', 'cms', 'line'],
     },
     {
       slug: 'swarrowreserve-rooms-202612',
@@ -137,6 +137,34 @@ export const productNews = (
       description:
         '手続きの概要と必要書類が別のページにある場合にも、質問に関係する記載を探せるよう、PDFのページごとに引用候補を選ぶ処理を見直しました。',
       products: ['chat'],
+    },
+    {
+      slug: 'swarrowpost-202611',
+      image: '/article/swarrowpost-202611.jpg',
+      imageAlt:
+        'SwarrowPostで年末年始のごみ収集日を案内する配信下書きとLINEの表示プレビュー',
+      imageWidth: 1248,
+      imageHeight: 720,
+      date: '2026-11-05',
+      category: '開発レポート',
+      title: '自治体向けLINE運用システム「SwarrowPost」を開発しました',
+      description:
+        '職員がLINEの配信文を作成し、住民に届くメッセージをプレビューで確認できます。ホームページで公開した記事の取り込みや、リッチメニューの編集にも対応しました。',
+      products: ['line'],
+    },
+    {
+      slug: 'swarrowsite-202610',
+      image: '/article/swarrowsite-202610.jpg',
+      imageAlt:
+        'SwarrowSiteで原稿のタイトル、担当部署、承認状況を確認する一覧画面',
+      imageWidth: 1440,
+      imageHeight: 900,
+      date: '2026-10-28',
+      category: '開発レポート',
+      title: '自治体ホームページ用CMS「SwarrowSite」を開発しました',
+      description:
+        '自治体の各部署が原稿や画像、PDFを管理し、承認状況を確認できるCMSです。パスワード付きの試行サイトで、住民に公開する前にページの見え方を確認できます。',
+      products: ['cms'],
     },
     {
       slug: 'miyakonojo-ai-window-launch-202610',
