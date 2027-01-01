@@ -1,11 +1,17 @@
 <script lang="ts">
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
-
-  const diagram = "/security/layered-defense-access-20261208.webp";
 </script>
 
 <section aria-labelledby="security-summary-title">
   <div class="content">
+    <img
+      src="/security/civic-shield.webp"
+      width="1536"
+      height="1024"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    >
     <div class="summary">
       <h2 id="security-summary-title">強固なセキュリティ</h2>
       <p>
@@ -17,21 +23,6 @@
         <ArrowRight size={19} aria-hidden="true" />
       </a>
     </div>
-    <a
-      class="diagram"
-      href={diagram}
-      data-image-preview
-      aria-label="アクセス権限を確認する仕組みの図を拡大"
-    >
-      <img
-        src={diagram}
-        width="1536"
-        height="1024"
-        alt="ログイン時の本人確認に加え、操作権限と対象データの公開範囲をサーバー側で確認します。"
-        loading="lazy"
-        decoding="async"
-      >
-    </a>
   </div>
 </section>
 
@@ -39,13 +30,14 @@
   section {
     background: #f0f7fd;
     color: var(--sc-navy);
-    padding-block: clamp(32px, 4.5vw, 64px);
+    padding-block: clamp(28px, 3.5vw, 48px);
+    scroll-margin-top: 88px;
   }
   .content {
     width: min(88%, 1080px);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1fr 1.25fr;
     align-items: center;
     gap: clamp(32px, 6vw, 84px);
   }
@@ -83,23 +75,20 @@
     color: #07376a;
     text-decoration-thickness: 2px;
   }
-  .diagram {
-    display: block;
-    background: #fff;
-    padding: clamp(12px, 1.5vw, 20px);
-    border-radius: 16px;
-    cursor: zoom-in;
-  }
   img {
     display: block;
     width: 100%;
     height: auto;
+    justify-self: center;
   }
   @media (max-width: 760px) {
     .content {
       max-width: 520px;
       grid-template-columns: 1fr;
       gap: 16px;
+    }
+    img {
+      width: min(92%, 340px);
     }
   }
 </style>
